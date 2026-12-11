@@ -9,3 +9,18 @@ weather,yolo26n,student@fog,0,0.585357,0.366709,0.770847,0.493902,,,62.0,NVIDIA 
 weather,yolo26n,student@rain,0,0.636023,0.349644,0.524763,0.568687,,,40.0,NVIDIA GeForce RTX 5060 Ti,8b527eca,8.4.175,2.11.0+cu128,2026-10-22T15:24:06+00:00,fold=0; epochs=50; checkpoint=last
 weather,yolo26n,student@snow,0,0.83534,0.561295,0.885248,0.670619,,,41.0,NVIDIA GeForce RTX 5060 Ti,8b527eca,8.4.175,2.11.0+cu128,2026-10-22T15:24:06+00:00,fold=0; epochs=50; checkpoint=last
 weather,yolo26n,student@sand,0,0.732268,0.522492,0.71512,0.650618,,,67.0,NVIDIA GeForce RTX 5060 Ti,8b527eca,8.4.175,2.11.0+cu128,2026-10-22T15:24:06+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26m,teacher-100ep,0,0.63769,0.379399,0.777979,0.567092,20354078.0,68.107,,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:11:20+00:00,split=val; head=one2one(nms=False); fold=0; epochs=100; checkpoint=last
+weather,yolo26m,teacher-100ep@fog,0,0.569667,0.369481,0.904884,0.513581,,,62.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:11:37+00:00,fold=0; epochs=100; checkpoint=last
+weather,yolo26m,teacher-100ep@rain,0,0.680465,0.364002,0.652931,0.660673,,,40.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:11:37+00:00,fold=0; epochs=100; checkpoint=last
+weather,yolo26m,teacher-100ep@snow,0,0.857819,0.598692,0.775032,0.809732,,,41.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:11:37+00:00,fold=0; epochs=100; checkpoint=last
+weather,yolo26m,teacher-100ep@sand,0,0.709619,0.457585,0.731402,0.666598,,,67.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:11:37+00:00,fold=0; epochs=100; checkpoint=last
+weather,yolo26n,student-100ep,0,0.630292,0.387349,0.800091,0.509326,2390950.0,5.381,,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:22:40+00:00,split=val; head=one2one(nms=False); fold=0; epochs=100; checkpoint=last
+weather,yolo26n,student-100ep@fog,0,0.585337,0.351708,0.838292,0.537234,,,62.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:22:56+00:00,fold=0; epochs=100; checkpoint=last
+weather,yolo26n,student-100ep@rain,0,0.615828,0.319663,0.72406,0.42053,,,40.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:22:56+00:00,fold=0; epochs=100; checkpoint=last
+weather,yolo26n,student-100ep@snow,0,0.862682,0.564231,0.879871,0.802176,,,41.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:22:56+00:00,fold=0; epochs=100; checkpoint=last
+weather,yolo26n,student-100ep@sand,0,0.716244,0.498957,0.777147,0.608667,,,67.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:22:56+00:00,fold=0; epochs=100; checkpoint=last
+weather,yolo26n,distill-lambda0,0,0.627708,0.400791,0.810829,0.493164,2390950.0,5.381,,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:33:40+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-lambda0@fog,0,0.563028,0.352861,0.634326,0.513945,,,62.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:33:55+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-lambda0@rain,0,0.610787,0.361888,0.590247,0.561818,,,40.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:33:55+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-lambda0@snow,0,0.826293,0.565609,0.833849,0.767634,,,41.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:33:55+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-lambda0@sand,0,0.734333,0.517389,0.816174,0.609751,,,67.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:33:55+00:00,fold=0; epochs=50; checkpoint=last

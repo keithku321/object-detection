@@ -35,6 +35,28 @@ Problems found in Phase 1 that must be handled **before** comparing variants:
 3. **Tooling gaps:** `weather/prune.py` does not finish yet (needed in Phase 6), and a results row is matched without its number of epochs, so a rerun with another length logs nothing (see `CLAUDE.md`). Fix the second before Phase 5.
 4. **Open decisions:** D6 (accuracy targets), D7 (owners of A, B, D), D8 (where weights go), D9 (the repo is public), D10 (which split is reported).
 
+### Phase 2 quick wins: preliminary results (11 December 2026)
+
+Seed 0 only, 50 epochs unless stated, local RTX 5060 Ti, commit `ae874bc2`, run with `python -m scripts.trainAllPlans --phase 2 --epochs 50 --project runs`; rows in `results/*.csv`. One seed cannot pass the claim rule of section 5 (gain > 1 point **and** > std over 3 seeds), so these are exploration numbers for the interim report, not claims.
+
+| Plan | Run | Main metric | Phase 1 reference | Reading |
+|---|---|---|---|---|
+| A | `cbam-a` (U2) | val mAP50 0.601 (crab 0.000) | `baseline-50ep` 0.597 (crab 0.000) | +0.4, within one-seed noise |
+| A | `enhance-baseline` (U1, enhanced train and val images) | val mAP50 0.592 (crab 0.000) | 0.597 | −0.5; enhancement does **not** recover crab (D14 stands) |
+| B | `teacher-100ep` (YOLO26m) | fold 0 mAP50 0.638 | `teacher` 50 ep 0.647 | Twice the epochs does not help: the medium teacher is saturated |
+| B | `student-100ep` (YOLO26n) | 0.630 | `student` 50 ep 0.635 | Same |
+| B | `distill-lambda0` (teacher loaded, distillation weight 0) | 0.628 | `student` 0.635 | Control behaves like the plain student, as expected |
+| C | `p2` (S1) | val mAP50 0.267, AP_small 0.078 | `baseline` 0.291, 0.083 | −2.4; only layers 0–16 start pretrained, 50 epochs may be too few |
+| C | `baseline@960` (input 960 px, batch 8) | val mAP50 0.390, **AP_small 0.138** | 0.291, 0.083 | **+9.9 mAP50, AP_small +66 % relative**; GFLOPs 5.4 → 12.5 |
+| D | `E2` (weighted BCE + weighted IoU) | S-measure 0.851 COD10K / 0.852 CAMO | `E1` 0.853 / 0.854 | S flat; E-mean +2.7 / +1.9, weighted F +2.3 / +1.5, MAE slightly lower |
+
+What this means for Phase 3:
+
+- **A:** neither quick win fixes crab, which supports D14 (the model memorises static crab positions in the training clips). The 5 classes other than crab carry the comparison; report crab separately rather than hide it.
+- **B:** with the YOLO26m teacher only about 1 point above the student, distillation cannot show a clear gain. Options for the team: a larger teacher (YOLO26l or x; `weather/train.py` fixes `teacherScale = "m"` today), or report distillation per weather where the teacher leads (fog +6.9, rain +7.0 and snow +3.1 points in Phase 1; sandstorm −10.2). Decide before running distillation on all folds.
+- **C:** input size is by far the largest lever. Comparing variants fairly needs one shared image size, so the team must decide whether every Plan C run (baseline and variants) moves to 960 px; that also doubles the cost and must be timed against the ≥ 30 FPS target.
+- **D:** keep E2 as the base for E3 (edge branch); its gains are in E-measure and weighted F, not S-measure.
+
 ---
 
 ## 2. Timeline
