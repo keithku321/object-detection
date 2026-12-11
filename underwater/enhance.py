@@ -1,12 +1,14 @@
 # Classical underwater image enhancement for experiment U1: grey-world white balance followed by CLAHE.
 # The thesis check compares "classical enhancement + plain YOLO26" with "attention model, no enhancement".
+import argparse
 import shutil
 from pathlib import Path
 
 import cv2
 import numpy as np
+import yaml
 
-from common.datasets import listImages, readImageBgr, writeImageBgr
+from common.datasets import listImages, readImageBgr, writeDatasetYaml, writeImageBgr
 
 # CLAHE contrast limit; higher values give stronger local contrast and more noise
 claheClipLimit = 2.0
@@ -47,3 +49,31 @@ def enhanceDataset(sourceRoot, targetRoot, splitNames=("train", "val", "test")):
         sourceLabels = sourceRoot / "labels" / splitName
         if sourceLabels.exists(): shutil.copytree(sourceLabels, targetRoot / "labels" / splitName, dirs_exist_ok=True)
     return targetRoot
+
+
+# Enhanced copy of the dataset that a dataset.yaml describes, with its own dataset.yaml (same class names); returns the new yaml path
+# The yaml is written last, so an interrupted copy has none and the next call redoes it; a finished copy is kept as it is
+def enhanceDatasetFromYaml(sourceYaml, targetRoot):
+    targetRoot = Path(targetRoot).resolve()
+    targetYaml = targetRoot / "dataset.yaml"
+    if targetYaml.exists(): return targetYaml
+    settings = yaml.safe_load(Path(sourceYaml).read_text(encoding="utf-8"))
+    sourceRoot = Path(settings["path"])
+    if not sourceRoot.is_absolute(): sourceRoot = Path(sourceYaml).parent / sourceRoot
+    names = settings["names"]
+    classNames = [names[number] for number in sorted(names)] if isinstance(names, dict) else list(names)
+    enhanceDataset(sourceRoot, targetRoot)
+    return writeDatasetYaml(targetRoot, classNames, testSplit="images/test" if settings.get("test") else None)
+
+
+# Command line entry point: python -m underwater.enhance --source <dataset.yaml> --output <folder>
+def main():
+    parser = argparse.ArgumentParser(description="Write a grey-world + CLAHE copy of a YOLO dataset (experiment U1)")
+    parser.add_argument("--source", required=True, help="dataset.yaml of the source dataset")
+    parser.add_argument("--output", required=True, help="folder of the enhanced copy; it gets its own dataset.yaml")
+    arguments = parser.parse_args()
+    print(f"Enhanced dataset: {enhanceDatasetFromYaml(arguments.source, arguments.output)}")
+
+
+if __name__ == "__main__":
+    main()

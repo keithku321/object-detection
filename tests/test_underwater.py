@@ -5,7 +5,7 @@ numpy = pytest.importorskip("numpy")
 cv2 = pytest.importorskip("cv2")
 
 from underwater.degrade import buildDegradedTestSets, degradeImage, severityLevels  # noqa: E402
-from underwater.enhance import enhanceDataset, enhanceImage, greyWorldWhiteBalance  # noqa: E402
+from underwater.enhance import enhanceDataset, enhanceDatasetFromYaml, enhanceImage, greyWorldWhiteBalance  # noqa: E402
 from underwater.prepareBrackish import arrangeDataset, getClipName, regroupByClip  # noqa: E402
 
 
@@ -54,6 +54,10 @@ def testDegradedSetsKeepLabels(tmp_path):
         assert (tmp_path / "degraded" / f"severity{severity}" / "labels" / "test" / "frame.txt").read_text(encoding="utf-8").startswith("0 0.5")
     enhancedRoot = enhanceDataset(tmp_path / "data", tmp_path / "enhanced")
     assert (enhancedRoot / "images" / "test" / "frame.png").exists() and (enhancedRoot / "labels" / "test" / "frame.txt").exists()
+    (tmp_path / "data" / "dataset.yaml").write_text("path: .\ntrain: images/test\nval: images/test\ntest: images/test\nnames:\n  0: fish\n", encoding="utf-8")
+    enhancedYaml = enhanceDatasetFromYaml(tmp_path / "data" / "dataset.yaml", tmp_path / "enhancedFromYaml")
+    assert "0: fish" in enhancedYaml.read_text(encoding="utf-8") and "test: images/test" in enhancedYaml.read_text(encoding="utf-8")
+    assert (tmp_path / "enhancedFromYaml" / "images" / "test" / "frame.png").exists()
 
 
 # Build a tiny Roboflow export (train/, valid/ and test/ with images/ and labels/, plus data.yaml) with the given class names

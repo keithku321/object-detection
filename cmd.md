@@ -151,6 +151,20 @@ or split (not by epochs), so a one-epoch row in `results/` would make the real r
 .venv\Scripts\python.exe -m scripts.trainAllPlans --epochs 1 --project runs/epoch1-check --results-folder runs/epoch1-check/results
 ```
 
+Phase 2 quick wins (`plans/06-middle-stage-schedule.md`): A `cbam-a` and `enhance-baseline` on a grey-world + CLAHE copy of Brackish (written first, then
+reused); B `teacher-<2 × epochs>ep` and `student-<2 × epochs>ep` on fold 0, then the `lambda0` check against the Phase 1 teacher; C `p2` and `baseline@960`; D `E2`:
+
+```powershell
+.venv\Scripts\python.exe -m scripts.trainAllPlans --phase 2 --epochs 50 --project runs
+```
+
+One-epoch check of Phase 2. Plan B's `lambda0` needs a fold-0 teacher in the trial project, so copy the Phase 1 one there first:
+
+```powershell
+Copy-Item -Recurse runs/weather/teacher-fold0-seed0 runs/epoch1-check-phase2/weather/teacher-fold0-seed0
+.venv\Scripts\python.exe -m scripts.trainAllPlans --phase 2 --epochs 1 --project runs/epoch1-check-phase2 --results-folder runs/epoch1-check-phase2/results
+```
+
 Only some plans:
 
 ```powershell
@@ -212,6 +226,13 @@ Baseline, 50 epochs, seed 0:
 
 ```powershell
 python -m underwater.train --variant baseline --seed 0 --epochs 50 --data underwater/dataset/brackish/dataset.yaml --project runs
+```
+
+Enhanced copy of Brackish for U1 (grey-world white balance + CLAHE on every split; skipped when its `dataset.yaml` exists), then the baseline on it:
+
+```powershell
+python -m underwater.enhance --source underwater/dataset/brackish/dataset.yaml --output underwater/dataset/brackish-enhanced
+python -m underwater.train --variant baseline --label enhance-baseline --seed 0 --epochs 50 --data underwater/dataset/brackish-enhanced/dataset.yaml --project runs
 ```
 
 Attention variant:

@@ -9,6 +9,7 @@ Team of four, one proposal each, merged into one repo and one demo. This plan is
 | [03-small-object.md](03-small-object.md) | Plan C: multi-scale fusion + attention for small objects |
 | [04-camoedge.md](04-camoedge.md) | Plan D: CamoEdge, boundary-guided camouflaged object segmentation (not YOLO) |
 | [05-team-workflow.md](05-team-workflow.md) | Roles, branches, merge rules, shared interfaces |
+| [06-middle-stage-schedule.md](06-middle-stage-schedule.md) | Dates Dec 2026 – Apr 2027, interim report and demo, evaluation design, user evaluation |
 | [decisions.md](decisions.md) | Log of decisions and any fallback from YOLO26 |
 
 ---
