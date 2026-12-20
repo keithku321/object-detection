@@ -118,3 +118,23 @@ def testOneEpochSmokeAndStudentSize(tmp_path):
                                         imageSize=64, batch=4, device="cpu", workers=0)
     assert bestWeights.exists()
     assert countParametersAndGflops(bestWeights)["parameters"] == countParametersAndGflops("yolo26n.pt")["parameters"]
+
+
+# Stops runFold right after it picks the weights and the run name, so the naming can be checked without training
+class StopBeforeTraining(Exception):
+    pass
+
+
+# A teacher of another scale must get its own run name, so distilled students still find the default teacher
+def testTeacherScaleNamesItsOwnRun(monkeypatch):
+    import weather.train as weatherTrain
+    monkeypatch.setattr(weatherTrain, "getDawnSettings", lambda: (["fog"], ["car"]))
+    monkeypatch.setattr(weatherTrain, "buildFoldYamls", lambda root, classNames: ["fold0.yaml"])
+    def recordTraining(weights, dataYaml, seed, epochs, projectFolder, runName, *rest):
+        raise StopBeforeTraining(weights, runName)
+    monkeypatch.setattr(weatherTrain, "trainDetector", recordTraining)
+    expectedCalls = {"m": ("yolo26m.pt", "teacher-fold0-seed0"), "l": ("yolo26l.pt", "teacher-l-fold0-seed0")}
+    for scale, expected in expectedCalls.items():
+        with pytest.raises(StopBeforeTraining) as stopped:
+            weatherTrain.runFold("teacher", 0, 0, 1, "dawn", "runs", teacherScaleLetter=scale)
+        assert stopped.value.args == expected

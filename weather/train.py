@@ -1,6 +1,7 @@
 # Plan B training entry point: one fold and one seed per call, resumable, with a results row per run and per weather type.
 #   python -m weather.train --mode student --fold 0 --seed 0 --epochs 100 --dataset /content/datasets/dawn --project /content/drive/MyDrive/yoloProjectResults
 #   python -m weather.train --mode teacher --fold 0 --seed 0 ...
+#   python -m weather.train --mode teacher --teacher-scale l ...       (a larger teacher, logged as "teacher-l")
 #   python -m weather.train --mode full --fold 0 --seed 0 ...          (needs the teacher of that fold)
 # Modes: student (W0, plain yolo26n), teacher (W1, plain yolo26m), and the distillation presets of weather/distillTrainer.py:
 #   lambda0 (sanity check), feat (W3), cls and box (W4), full (W5), full-fg and full-both-heads (W6).
@@ -22,8 +23,10 @@ from weather.prepareDawn import buildFoldYamls, foldCount, getDawnSettings
 
 # Name of this task in the results log and in weight file names
 taskName = "weather"
-# Model scale letters of the student and the teacher
+# Model scale letters of the student and of the default teacher
 studentScale, teacherScale = "n", "m"
+# Teacher scales that --teacher-scale accepts
+teacherScaleChoices = ("s", "m", "l", "x")
 # Seed of the teacher that every student of a fold learns from
 teacherSeed = 0
 
@@ -50,13 +53,15 @@ def checkStudentSize(distilledWeights, plainStudentWeights):
 # overrides changes single distillation settings (lambdaFeature, lambdaClass, lambdaBox, temperature, ...) for sweeps;
 # label then names the variant in the results row so sweep points stay apart
 def runFold(mode, foldIndex, seed, epochs, datasetRoot, project, imageSize=protocolImageSize, batch=defaultBatchSize, device=None,
-            workers=None, overrides=None, label=None):
+            workers=None, overrides=None, label=None, teacherScaleLetter=teacherScale):
     _, classNames = getDawnSettings()
     dataYaml = buildFoldYamls(datasetRoot, classNames)[foldIndex]
     projectFolder = Path(project) / taskName
     if mode in ("student", "teacher"):
-        scale = studentScale if mode == "student" else teacherScale
-        variant, modelName = label or mode, f"yolo26{scale}"
+        scale = studentScale if mode == "student" else teacherScaleLetter
+        # A teacher of another scale gets its own name, so it never replaces the teacher that distilled students look for
+        defaultVariant = mode if scale in (studentScale, teacherScale) else f"{mode}-{scale}"
+        variant, modelName = label or defaultVariant, f"yolo26{scale}"
         runName = makeFoldRunName(variant, foldIndex, seed)
         bestWeights = trainDetector(f"yolo26{scale}.pt", dataYaml, seed, epochs, projectFolder, runName, imageSize, batch, device, workers)
     elif mode in distillPresets:
@@ -103,11 +108,13 @@ def main():
     parser.add_argument("--lambda-box", type=float, default=None)
     parser.add_argument("--temperature", type=float, default=None)
     parser.add_argument("--label", default=None, help="variant name for the results row, needed for sweep points")
+    parser.add_argument("--teacher-scale", default=teacherScale, choices=teacherScaleChoices,
+                        help="YOLO26 scale of --mode teacher; another scale than m is logged as teacher-<scale>")
     arguments = parser.parse_args()
     overrideValues = {"lambdaFeature": arguments.lambda_feat, "lambdaClass": arguments.lambda_cls, "lambdaBox": arguments.lambda_box, "temperature": arguments.temperature}
     overrides = {key: value for key, value in overrideValues.items() if value is not None}
     runFold(arguments.mode, arguments.fold, arguments.seed, arguments.epochs, arguments.dataset, arguments.project, arguments.imgsz,
-            arguments.batch, arguments.device, arguments.workers, overrides or None, arguments.label)
+            arguments.batch, arguments.device, arguments.workers, overrides or None, arguments.label, arguments.teacher_scale)
 
 
 if __name__ == "__main__":

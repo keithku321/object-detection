@@ -290,6 +290,36 @@ Sweep point with changed distillation weights (`--label` keeps sweep points apar
 python -m weather.train --mode full --fold 0 --seed 0 --epochs 100 --lambda-feat 4 --lambda-cls 1 --lambda-box 2 --temperature 2 --label full-sweep1 --dataset weather/dataset/dawn --project runs
 ```
 
+Larger teacher (`s`, `m`, `l` or `x`; default `m`). A scale other than `m` is logged and named `teacher-<scale>`, so it never replaces
+`teacher-fold<k>-seed0`, which the distilled students load:
+
+```powershell
+python -m weather.train --mode teacher --teacher-scale l --fold 0 --seed 0 --epochs 50 --dataset weather/dataset/dawn --project runs
+```
+
+#### Plan B on Colab, synced back through Google Drive for Desktop
+
+`weather/weather_colab.ipynb` section 6b trains the larger teacher on Colab and writes the run folder, the results rows and the plots to
+`MyDrive/yoloProjectResults/` (it clones the branch set in `repositoryBranch`, so push the code there first). On this PC Drive for Desktop shows that folder
+as `H:\My Drive\yoloProjectResults` (the folder may be called `我的雲端硬碟` instead of `My Drive`; Drive for Desktop must be running). After the run, merge
+the rows into `results/weather.csv` (duplicates are dropped; the Drive copy gets the merged rows too):
+
+```powershell
+.venv\Scripts\python.exe -c "from common.results import syncResultFiles; print(syncResultFiles('weather', r'H:\My Drive\yoloProjectResults\results'), 'rows')"
+```
+
+Copy the plots (only new files matter; delete extra re-run plots before committing):
+
+```powershell
+Copy-Item "H:\My Drive\yoloProjectResults\results\plots\weather\*" results\plots\weather\
+```
+
+Copy the run folder next to the local runs, for later distillation. Plan B weights are never committed (D8):
+
+```powershell
+Copy-Item -Recurse "H:\My Drive\yoloProjectResults\weather\teacher-l-fold0-seed0" runs\weather\
+```
+
 All five folds of one mode (resumable; finished runs are skipped):
 
 ```powershell
