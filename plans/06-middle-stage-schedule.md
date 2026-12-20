@@ -57,6 +57,18 @@ What this means for Phase 3:
 - **C:** input size is by far the largest lever. Comparing variants fairly needs one shared image size, so the team must decide whether every Plan C run (baseline and variants) moves to 960 px; that also doubles the cost and must be timed against the ≥ 30 FPS target.
 - **D:** keep E2 as the base for E3 (edge branch); its gains are in E-measure and weighted F, not S-measure.
 
+### Plan C input size over 3 seeds (20 December 2026)
+
+Seeds 1 and 2 of `baseline` (640 px) and `baseline@960` (960 px, batch 8) were added on commit `28ad8322`; seed 0 is the row above for 960 px and the Phase 1 `baseline` row (`8b527eca`) for 640 px, which ran the same baseline code. 50 epochs, `val`, NMS-free head, local RTX 5060 Ti. Mean ± std over seeds 0, 1 and 2:
+
+| Metric | 640 px | 960 px | Gain |
+|---|---|---|---|
+| mAP50 | 0.295 ± 0.003 | 0.393 ± 0.004 | +9.8 |
+| mAP50-95 | 0.161 ± 0.002 | 0.229 ± 0.002 | +6.8 |
+| AP_small | 0.084 ± 0.002 | 0.138 ± 0.001 | +5.4 |
+
+The gain passes the claim rule of section 5 (> 1 point and > std) on every metric. Speed at 960 px (GFLOPs 5.4 → 12.5) is still not measured against the ≥ 30 FPS target, so whether all Plan C runs move to 960 px stays a team decision for G2.
+
 ---
 
 ## 2. Timeline
