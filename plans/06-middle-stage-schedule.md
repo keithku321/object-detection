@@ -33,7 +33,7 @@ Problems found in Phase 1 that must be handled **before** comparing variants:
 1. **Plan A:** the crab class is never detected, although it has the most training boxes; the validation score also peaks within the first ten epochs (overfitting).
 2. **Plan B:** the teacher (mAP@0.5 0.647) is only 1.2 points above the student (0.635) and is worse on sandstorm images, so distillation has little room.
 3. **Tooling gaps:** `weather/prune.py` does not finish yet (needed in Phase 6), and a results row is matched without its number of epochs, so a rerun with another length logs nothing (see `CLAUDE.md`). Fix the second before Phase 5.
-4. **Open decisions:** D6 (accuracy targets), D7 (owners of A, B, D), D8 (where weights go), D9 (the repo is public), D10 (which split is reported).
+4. **Open decisions:** D6 (accuracy targets), D7 (owners of A, B, D), D8 (where weights go), D10 (which split is reported).
 
 ### Phase 2 quick wins: preliminary results (11 December 2026)
 
@@ -155,7 +155,7 @@ The detection plans are judged by numbers, but Topic 6 also asks for users to te
 
 ## 7. What to do this week
 
-- [ ] Team meeting: confirm owners of A, B and D (D7), the dates in this file, and D6, D8, D9 and D10.
+- [ ] Team meeting: confirm owners of A, B and D (D7), the dates in this file, and D6, D8 and D10 (D9 decided 2026-12-20: the repository stays public).
 - [ ] Ask the supervisor: does the interim report replace a separate proposal submission; is an ethics or consent form needed for the user evaluation; when can the interim demo be held.
 - [ ] Plan A: look at the crab labels and a sample of crab images; record the finding in `decisions.md`.
 - [ ] Plan B: train a stronger teacher on fold 0 and compare it with the 0.647 teacher.
