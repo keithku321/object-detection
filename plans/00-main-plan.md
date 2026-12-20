@@ -78,7 +78,7 @@ The fallback ladder is YOLO26 → YOLO11 → YOLOv8 (all share the Ultralytics A
 |---|---|---|
 | Code, configs, notebooks (outputs stripped), plans, small split lists | **GitHub** (this repo) | Versioned; Colab clones it and imports its modules. |
 | Processed datasets (YOLO-format zips) | **Hugging Face dataset repo** (private unless the license allows public) | Public repos allow about 1 TB, one file up to 200 GB (under 50 GB recommended), under 10k files per folder, so ship zips. Versioned, no per-file download lock. |
-| Checkpoints and runs while training | **Each member's own Google Drive** (`MyDrive/yoloProjectResults/<task>/<run>`) | Survives disconnects; the existing notebook already does this. |
+| Checkpoints and runs while training | **Each member's own Google Drive** (`MyDrive/FYP/yoloProjectResults/<task>/<run>`) | Survives disconnects; the existing notebook already does this. |
 | Final small weights | **GitHub release** or a Hugging Face model repo | The demo downloads them. |
 | Archive with a DOI (optional) | **Zenodo** | Only for data you may publish. |
 

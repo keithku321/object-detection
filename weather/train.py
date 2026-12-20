@@ -1,5 +1,5 @@
 # Plan B training entry point: one fold and one seed per call, resumable, with a results row per run and per weather type.
-#   python -m weather.train --mode student --fold 0 --seed 0 --epochs 100 --dataset /content/datasets/dawn --project /content/drive/MyDrive/yoloProjectResults
+#   python -m weather.train --mode student --fold 0 --seed 0 --epochs 100 --dataset /content/datasets/dawn --project /content/drive/MyDrive/FYP/yoloProjectResults
 #   python -m weather.train --mode teacher --fold 0 --seed 0 ...
 #   python -m weather.train --mode teacher --teacher-scale l ...       (a larger teacher, logged as "teacher-l")
 #   python -m weather.train --mode full --fold 0 --seed 0 ...          (needs the teacher of that fold)

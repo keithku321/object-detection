@@ -1,5 +1,5 @@
 # Plan C training entry point: trains one variant for one seed on VisDrone, evaluates AP by object size, appends a results row, resumable.
-#   python -m smallobject.train --variant baseline --seed 0 --epochs 50 --project /content/drive/MyDrive/yoloProjectResults
+#   python -m smallobject.train --variant baseline --seed 0 --epochs 50 --project /content/drive/MyDrive/FYP/yoloProjectResults
 #   python -m smallobject.train --variant p2 --seed 0 --epochs 50 --project ...
 #   python -m smallobject.train --variant p2+eca+dysample+wfusion+nwd --seed 0 --epochs 50 --project ...
 # A variant name is a list of features joined by "+", so the ideas can be added one at a time (the ablation the plan requires):

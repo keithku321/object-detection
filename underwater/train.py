@@ -1,5 +1,5 @@
 # Plan A training entry point: trains one variant for one seed, appends a row to results/underwater.csv, and is resumable.
-#   python -m underwater.train --variant baseline --seed 0 --epochs 50 --data /content/datasets/brackish/dataset.yaml --project /content/drive/MyDrive/yoloProjectResults/underwater
+#   python -m underwater.train --variant baseline --seed 0 --epochs 50 --data /content/datasets/brackish/dataset.yaml --project /content/drive/MyDrive/FYP/yoloProjectResults/underwater
 #   python -m underwater.train --variant eca-a --scale n --seed 0 --epochs 50 --data ... --project ...
 #   python -m underwater.train --write-configs        (regenerate underwater/configs/*.yaml and exit)
 # Variant names: baseline, yolo11, yolov8 (plain pretrained references), and <block>-<placement> such as cbam-a, eca-b, simam-c, ca-a.
