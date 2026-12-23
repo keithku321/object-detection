@@ -297,6 +297,13 @@ Larger teacher (`s`, `m`, `l` or `x`; default `m`). A scale other than `m` is lo
 python -m weather.train --mode teacher --teacher-scale l --fold 0 --seed 0 --epochs 50 --dataset weather/dataset/dawn --project runs
 ```
 
+Distil from that larger teacher: the same flag with a distillation mode loads `teacher-<scale>-fold<k>-seed0` and is logged as `distill-<mode>-teacher-<scale>`.
+It stops when the teacher is missing or its `last.pt` is still a mid-training checkpoint:
+
+```powershell
+python -m weather.train --mode full --teacher-scale l --fold 0 --seed 0 --epochs 50 --dataset weather/dataset/dawn --project runs
+```
+
 #### Plan B on Colab, synced back through Google Drive for Desktop
 
 `weather/weather_colab.ipynb` section 6b trains the larger teacher on Colab and writes the run folder, the results rows and the plots to

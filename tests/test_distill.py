@@ -138,3 +138,23 @@ def testTeacherScaleNamesItsOwnRun(monkeypatch):
         with pytest.raises(StopBeforeTraining) as stopped:
             weatherTrain.runFold("teacher", 0, 0, 1, "dawn", "runs", teacherScaleLetter=scale)
         assert stopped.value.args == expected
+
+
+# A distilled student loads the teacher of the chosen scale under its own run name, and refuses a missing or half-trained teacher
+def testDistillationUsesChosenTeacher(monkeypatch, tmp_path):
+    import weather.train as weatherTrain
+    monkeypatch.setattr(weatherTrain, "getDawnSettings", lambda: (["fog"], ["car"]))
+    monkeypatch.setattr(weatherTrain, "buildFoldYamls", lambda root, classNames: ["fold0.yaml"])
+    def recordTraining(studentSource, teacherWeights, dataYaml, seed, epochs, projectFolder, runName, *rest):
+        raise StopBeforeTraining(teacherWeights, runName)
+    monkeypatch.setattr(weatherTrain, "trainDistilledStudent", recordTraining)
+    for scale, teacherRun, expectedRun in (("m", "teacher-fold0-seed0", "distill-full-fold0-seed0"),
+                                           ("l", "teacher-l-fold0-seed0", "distill-full-teacher-l-fold0-seed0")):
+        teacherWeights = tmp_path / "weather" / teacherRun / "weights" / "last.pt"
+        with pytest.raises(FileNotFoundError): weatherTrain.runFold("full", 0, 0, 1, "dawn", tmp_path, teacherScaleLetter=scale)
+        teacherWeights.parent.mkdir(parents=True)
+        torch.save({"optimizer": {}}, teacherWeights)
+        with pytest.raises(RuntimeError): weatherTrain.runFold("full", 0, 0, 1, "dawn", tmp_path, teacherScaleLetter=scale)
+        torch.save({"optimizer": None}, teacherWeights)
+        with pytest.raises(StopBeforeTraining) as stopped: weatherTrain.runFold("full", 0, 0, 1, "dawn", tmp_path, teacherScaleLetter=scale)
+        assert stopped.value.args == (teacherWeights, expectedRun)
