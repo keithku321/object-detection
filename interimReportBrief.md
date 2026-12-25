@@ -314,7 +314,8 @@ COD10K / CAMO：
 | MAE ↓ | 0.0286 / 0.0542 | 0.0289 / 0.0567 |
 | Boundary F ↑ | 0.396 / 0.421 | 0.397 / 0.417 |
 
-- **邊緣分支暫時冇幫助：** COD10K 持平，CAMO 每項都略差；連佢最應該改善嘅 boundary F 都冇升。只有一個 seed。
+- **E3 未能測試邊緣引導（2026-12-25 更正）：** E3 個邊緣分支冇 edge loss，亦冇接落 mask 輸出，所以設計上唔可能改善 mask。E2 同 E3 嘅差距（S-measure 最多 0.003、E-mean 最多 0.009）只反映兩次訓練之間嘅波動，唔可以寫成「邊緣分支冇幫助」。
+- **真正測試係 E4（加 edge loss）同 E5（再加 gating）**，未跑；已整好 Colab notebook，同 E2 對照組喺同一種 GPU 跑。
 
 ### 5.9 Phase 3 初步結果：Plan C 新模組（2026-12-24，本機，seed 0，50 epoch，640 px）
 
@@ -523,7 +524,7 @@ python -m pytest -q
 - Plan A crab AP 一直係 0（D14：train 圖 95 % 配對到，val 圖 0 %，模型記住位置）。
 - Plan B 類別蒸餾只喺 fold 0 證實，fold 1–4 未跑；本機同 Colab 嘅普通 student 差 4.5 點（seed 0），原因未明（5.6）。
 - Plan A `ca-a` 嘅提升只有一個 seed（5.7）；其他 attention 模組冇明顯提升。
-- Plan D 邊緣分支 E3 暫時冇幫助，連 boundary F 都冇升（5.8）。
+- Plan D 邊緣引導未測試：E3 設計上唔會影響 mask，要睇 E4、E5（5.8）。
 - Plan C 新模組喺 640 px 暫時冇明顯分別（5.9）。
 - Plan C P2 head 暫時差過 baseline；960 px 速度過關，但團隊未決定係咪全部轉 960 px，而 Phase 3 Plan C run 全部用 640 px。
 - 結果行配對唔睇 epoch 數（Phase 5 之前要修）。
