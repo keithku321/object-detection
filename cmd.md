@@ -151,6 +151,20 @@ or split (not by epochs), so a one-epoch row in `results/` would make the real r
 .venv\Scripts\python.exe -m scripts.trainAllPlans --epochs 1 --project runs/epoch1-check --results-folder runs/epoch1-check/results
 ```
 
+Phase 2 quick wins (`plans/06-middle-stage-schedule.md`): A `cbam-a` and `enhance-baseline` on a grey-world + CLAHE copy of Brackish (written first, then
+reused); B `teacher-<2 × epochs>ep` and `student-<2 × epochs>ep` on fold 0, then the `lambda0` check against the Phase 1 teacher; C `p2` and `baseline@960`; D `E2`:
+
+```powershell
+.venv\Scripts\python.exe -m scripts.trainAllPlans --phase 2 --epochs 50 --project runs
+```
+
+One-epoch check of Phase 2. Plan B's `lambda0` needs a fold-0 teacher in the trial project, so copy the Phase 1 one there first:
+
+```powershell
+Copy-Item -Recurse runs/weather/teacher-fold0-seed0 runs/epoch1-check-phase2/weather/teacher-fold0-seed0
+.venv\Scripts\python.exe -m scripts.trainAllPlans --phase 2 --epochs 1 --project runs/epoch1-check-phase2 --results-folder runs/epoch1-check-phase2/results
+```
+
 Only some plans:
 
 ```powershell
@@ -214,6 +228,13 @@ Baseline, 50 epochs, seed 0:
 python -m underwater.train --variant baseline --seed 0 --epochs 50 --data underwater/dataset/brackish/dataset.yaml --project runs
 ```
 
+Enhanced copy of Brackish for U1 (grey-world white balance + CLAHE on every split; skipped when its `dataset.yaml` exists), then the baseline on it:
+
+```powershell
+python -m underwater.enhance --source underwater/dataset/brackish/dataset.yaml --output underwater/dataset/brackish-enhanced
+python -m underwater.train --variant baseline --label enhance-baseline --seed 0 --epochs 50 --data underwater/dataset/brackish-enhanced/dataset.yaml --project runs
+```
+
 Attention variant:
 
 ```powershell
@@ -267,6 +288,43 @@ Sweep point with changed distillation weights (`--label` keeps sweep points apar
 
 ```powershell
 python -m weather.train --mode full --fold 0 --seed 0 --epochs 100 --lambda-feat 4 --lambda-cls 1 --lambda-box 2 --temperature 2 --label full-sweep1 --dataset weather/dataset/dawn --project runs
+```
+
+Larger teacher (`s`, `m`, `l` or `x`; default `m`). A scale other than `m` is logged and named `teacher-<scale>`, so it never replaces
+`teacher-fold<k>-seed0`, which the distilled students load:
+
+```powershell
+python -m weather.train --mode teacher --teacher-scale l --fold 0 --seed 0 --epochs 50 --dataset weather/dataset/dawn --project runs
+```
+
+Distil from that larger teacher: the same flag with a distillation mode loads `teacher-<scale>-fold<k>-seed0` and is logged as `distill-<mode>-teacher-<scale>`.
+It stops when the teacher is missing or its `last.pt` is still a mid-training checkpoint:
+
+```powershell
+python -m weather.train --mode full --teacher-scale l --fold 0 --seed 0 --epochs 50 --dataset weather/dataset/dawn --project runs
+```
+
+#### Plan B on Colab, synced back through Google Drive for Desktop
+
+`weather/weather_colab.ipynb` section 6b trains the larger teacher on Colab and writes the run folder, the results rows and the plots to
+`MyDrive/FYP/yoloProjectResults/` (everything of this project on Drive stays inside the folder `FYP`; it clones the branch set in `repositoryBranch`, so push the code there first). On this PC Drive for Desktop shows that folder
+as `H:\My Drive\FYP\yoloProjectResults` (the folder may be called `我的雲端硬碟` instead of `My Drive`; Drive for Desktop must be running). After the run, merge
+the rows into `results/weather.csv` (duplicates are dropped; the Drive copy gets the merged rows too):
+
+```powershell
+.venv\Scripts\python.exe -c "from common.results import syncResultFiles; print(syncResultFiles('weather', r'H:\My Drive\FYP\yoloProjectResults\results'), 'rows')"
+```
+
+Copy the plots (only new files matter; delete extra re-run plots before committing):
+
+```powershell
+Copy-Item "H:\My Drive\FYP\yoloProjectResults\results\plots\weather\*" results\plots\weather\
+```
+
+Copy the run folder next to the local runs, for later distillation. Plan B weights are never committed (D8):
+
+```powershell
+Copy-Item -Recurse "H:\My Drive\FYP\yoloProjectResults\weather\teacher-l-fold0-seed0" runs\weather\
 ```
 
 All five folds of one mode (resumable; finished runs are skipped):

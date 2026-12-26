@@ -1,5 +1,5 @@
 # Training for CamoEdge: one experiment (E1 to E5) and one seed per call, a checkpoint after every epoch, and resume.
-#   python -m camoedge.train --experiment E1 --dataset /content/datasets/camo --project /content/drive/MyDrive/yoloProjectResults --epochs 30
+#   python -m camoedge.train --experiment E1 --dataset /content/datasets/camo --project /content/drive/MyDrive/FYP/yoloProjectResults --epochs 30
 #   python -m camoedge.train --experiment E5 --subset 100 --epochs 2 ...        (quick local trial on 100 images)
 # The standard protocol has no validation split, so the reported model is the one after the final epoch (last.pt). Choosing the best
 # epoch on the test sets would be model selection on test data.

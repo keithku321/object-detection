@@ -9,6 +9,7 @@ Team of four, one proposal each, merged into one repo and one demo. This plan is
 | [03-small-object.md](03-small-object.md) | Plan C: multi-scale fusion + attention for small objects |
 | [04-camoedge.md](04-camoedge.md) | Plan D: CamoEdge, boundary-guided camouflaged object segmentation (not YOLO) |
 | [05-team-workflow.md](05-team-workflow.md) | Roles, branches, merge rules, shared interfaces |
+| [06-middle-stage-schedule.md](06-middle-stage-schedule.md) | Dates Dec 2026 – Apr 2027, interim report and demo, evaluation design, user evaluation |
 | [decisions.md](decisions.md) | Log of decisions and any fallback from YOLO26 |
 
 ---
@@ -77,7 +78,7 @@ The fallback ladder is YOLO26 → YOLO11 → YOLOv8 (all share the Ultralytics A
 |---|---|---|
 | Code, configs, notebooks (outputs stripped), plans, small split lists | **GitHub** (this repo) | Versioned; Colab clones it and imports its modules. |
 | Processed datasets (YOLO-format zips) | **Hugging Face dataset repo** (private unless the license allows public) | Public repos allow about 1 TB, one file up to 200 GB (under 50 GB recommended), under 10k files per folder, so ship zips. Versioned, no per-file download lock. |
-| Checkpoints and runs while training | **Each member's own Google Drive** (`MyDrive/yoloProjectResults/<task>/<run>`) | Survives disconnects; the existing notebook already does this. |
+| Checkpoints and runs while training | **Each member's own Google Drive** (`MyDrive/FYP/yoloProjectResults/<task>/<run>`) | Survives disconnects; the existing notebook already does this. |
 | Final small weights | **GitHub release** or a Hugging Face model repo | The demo downloads them. |
 | Archive with a DOI (optional) | **Zenodo** | Only for data you may publish. |
 

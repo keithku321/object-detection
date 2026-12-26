@@ -8,6 +8,8 @@
 # A trial run needs its own --project and --results-folder: Plans A, B and C find an existing results row by variant, seed and fold or split
 # (not by epochs), so a one-epoch row in results/ would make the real run skip its evaluation. For the same reason Plan A runs under the
 # label baseline-<epochs>ep: results/underwater.csv already holds the 20-epoch "baseline" row of seed 0 (PR #2).
+# --phase 2 trains the Phase 2 quick wins instead (plans/06-middle-stage-schedule.md): A cbam-a (U2) and the enhanced copy (U1); B teacher and
+# student for twice the epochs plus the lambda0 check (which uses the Phase 1 teacher of fold 0); C p2 (S1) and baseline at 960 px; D E2.
 # Output of every run is shown live in this console and written to its log file, so a training started in a visible terminal can be watched.
 import argparse
 import ctypes
@@ -28,6 +30,10 @@ brackishYaml = "underwater/dataset/brackish/dataset.yaml"
 dawnFolder = "weather/dataset/dawn"
 # Arranged COD10K + CAMO folder of Plan D, with TrainDataset/ and TestDataset/
 camoFolder = "camoedge/dataset/camo"
+# Grey-world + CLAHE copy of Brackish for experiment U1, written by underwater.enhance (git-ignored like the other plan datasets)
+enhancedBrackishFolder = "underwater/dataset/brackish-enhanced"
+# Phases this runner knows: 1 baselines, 2 quick wins
+knownPhases = [1, 2]
 # Plans in the order they are trained when --plans is not given
 defaultPlans = ["A", "B", "C", "D"]
 # Windows SetThreadExecutionState flags (ES_CONTINUOUS | ES_SYSTEM_REQUIRED) that stop the PC from sleeping while this script runs
@@ -37,9 +43,10 @@ timeStampFormat = "%Y-%m-%d_%H-%M-%S"
 
 
 # Command lines of one plan's runs: list of (run label, arguments after the Python interpreter)
-def buildPlanCommands(planLetter, epochs, seed, project, workers):
+def buildPlanCommands(planLetter, epochs, seed, project, workers, phase=1):
     sharedArguments = ["--seed", str(seed), "--epochs", str(epochs), "--project", project]
     workerArguments = ["--workers", str(workers)] if workers is not None else []
+    if phase == 2: return buildPhaseTwoCommands(planLetter, epochs, seed, project, sharedArguments, workerArguments)
     if planLetter == "A":
         return [(f"underwater-baseline-{epochs}ep", ["-m", "underwater.train", "--variant", "baseline", "--label", f"baseline-{epochs}ep", "--data", brackishYaml,
                                                      *sharedArguments, *workerArguments])]
@@ -50,6 +57,28 @@ def buildPlanCommands(planLetter, epochs, seed, project, workers):
         return [("smallobject-baseline", ["-m", "smallobject.train", "--variant", "baseline", *sharedArguments, *workerArguments])]
     if planLetter == "D":
         return [("camoedge-E1", ["-m", "camoedge.train", "--experiment", "E1", "--dataset", camoFolder, *sharedArguments])]
+    raise ValueError(f"Unknown plan '{planLetter}'. Known: {defaultPlans}")
+
+
+# Command lines of one plan's Phase 2 quick wins; same form as buildPlanCommands
+# Plan B's teacher and student run for twice the epochs (Plan B's own default is 100) under labels that keep them apart from the Phase 1 rows
+def buildPhaseTwoCommands(planLetter, epochs, seed, project, sharedArguments, workerArguments):
+    if planLetter == "A":
+        enhancedYaml = f"{enhancedBrackishFolder}/dataset.yaml"
+        return [("underwater-enhance-dataset", ["-m", "underwater.enhance", "--source", brackishYaml, "--output", enhancedBrackishFolder]),
+                ("underwater-cbam-a", ["-m", "underwater.train", "--variant", "cbam-a", "--data", brackishYaml, *sharedArguments, *workerArguments]),
+                ("underwater-enhance-baseline", ["-m", "underwater.train", "--variant", "baseline", "--label", "enhance-baseline", "--data", enhancedYaml,
+                                                 *sharedArguments, *workerArguments])]
+    if planLetter == "B":
+        longArguments = ["--seed", str(seed), "--epochs", str(2 * epochs), "--project", project]
+        return [*[(f"weather-{mode}-{2 * epochs}ep-fold0", ["-m", "weather.train", "--mode", mode, "--label", f"{mode}-{2 * epochs}ep", "--fold", "0",
+                                                            "--dataset", dawnFolder, *longArguments, *workerArguments]) for mode in ("teacher", "student")],
+                ("weather-lambda0-fold0", ["-m", "weather.train", "--mode", "lambda0", "--fold", "0", "--dataset", dawnFolder, *sharedArguments, *workerArguments])]
+    if planLetter == "C":
+        return [("smallobject-p2", ["-m", "smallobject.train", "--variant", "p2", *sharedArguments, *workerArguments]),
+                ("smallobject-baseline@960", ["-m", "smallobject.train", "--variant", "baseline", "--imgsz", "960", "--batch", "8", *sharedArguments, *workerArguments])]
+    if planLetter == "D":
+        return [("camoedge-E2", ["-m", "camoedge.train", "--experiment", "E2", "--dataset", camoFolder, *sharedArguments])]
     raise ValueError(f"Unknown plan '{planLetter}'. Known: {defaultPlans}")
 
 
@@ -89,18 +118,18 @@ def runLogged(arguments, logPath, resultsFolder=None):
 
 
 # Train the chosen plans one after the other; returns the number of failed runs
-def trainAllPlans(plans, epochs, seed, project, workers, resultsFolder=None):
+def trainAllPlans(plans, epochs, seed, project, workers, resultsFolder=None, phase=1):
     logFolder = (repositoryRoot / project / "logs").resolve()
     logFolder.mkdir(parents=True, exist_ok=True)
     if resultsFolder is not None: resultsFolder = (repositoryRoot / resultsFolder).resolve()
     startStamp = datetime.now().strftime(timeStampFormat)
     summaryPath = logFolder / f"{startStamp}_trainAllPlans.log"
     if sys.platform == "win32": ctypes.windll.kernel32.SetThreadExecutionState(keepAwakeFlags)
-    writeSummaryLine(summaryPath, f"Plans {' '.join(plans)}, {epochs} epochs, seed {seed}, project {project}, results {resultsFolder or 'results/'}; "
+    writeSummaryLine(summaryPath, f"Phase {phase}, plans {' '.join(plans)}, {epochs} epochs, seed {seed}, project {project}, results {resultsFolder or 'results/'}; "
                                   f"{describeGitState()}; Python {sys.executable}")
     failedRuns = []
     for planLetter in plans:
-        for runLabel, arguments in buildPlanCommands(planLetter, epochs, seed, project, workers):
+        for runLabel, arguments in buildPlanCommands(planLetter, epochs, seed, project, workers, phase):
             logPath = logFolder / f"{datetime.now().strftime(timeStampFormat)}_{runLabel}.log"
             writeSummaryLine(summaryPath, f"Start {runLabel}: python {' '.join(arguments)} (log {logPath.name})")
             exitCode, seconds = runLogged(arguments, logPath, resultsFolder)
@@ -112,15 +141,16 @@ def trainAllPlans(plans, epochs, seed, project, workers, resultsFolder=None):
 
 # Command line entry point
 def main():
-    parser = argparse.ArgumentParser(description="Train the Phase 1 baselines of plans A, B, C and D one after the other")
+    parser = argparse.ArgumentParser(description="Train the Phase 1 baselines (or the Phase 2 quick wins) of plans A, B, C and D one after the other")
     parser.add_argument("--epochs", type=int, default=50)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--project", default="runs", help="folder for runs and logs, relative to the repository root or absolute")
     parser.add_argument("--plans", nargs="+", default=defaultPlans, choices=defaultPlans)
     parser.add_argument("--workers", type=int, default=None, help="dataloader workers for Plans A, B and C (default: the scripts' own)")
+    parser.add_argument("--phase", type=int, default=1, choices=knownPhases, help="1: baselines; 2: quick wins")
     parser.add_argument("--results-folder", default=None, help="write the results rows here instead of results/ (use it for trial runs)")
     arguments = parser.parse_args()
-    failedCount = trainAllPlans(arguments.plans, arguments.epochs, arguments.seed, arguments.project, arguments.workers, arguments.results_folder)
+    failedCount = trainAllPlans(arguments.plans, arguments.epochs, arguments.seed, arguments.project, arguments.workers, arguments.results_folder, arguments.phase)
     sys.exit(1 if failedCount else 0)
 
 

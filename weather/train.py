@@ -1,7 +1,9 @@
 # Plan B training entry point: one fold and one seed per call, resumable, with a results row per run and per weather type.
-#   python -m weather.train --mode student --fold 0 --seed 0 --epochs 100 --dataset /content/datasets/dawn --project /content/drive/MyDrive/yoloProjectResults
+#   python -m weather.train --mode student --fold 0 --seed 0 --epochs 100 --dataset /content/datasets/dawn --project /content/drive/MyDrive/FYP/yoloProjectResults
 #   python -m weather.train --mode teacher --fold 0 --seed 0 ...
+#   python -m weather.train --mode teacher --teacher-scale l ...       (a larger teacher, logged as "teacher-l")
 #   python -m weather.train --mode full --fold 0 --seed 0 ...          (needs the teacher of that fold)
+#   python -m weather.train --mode full --teacher-scale l ...          (learns from "teacher-l", logged as "distill-full-teacher-l")
 # Modes: student (W0, plain yolo26n), teacher (W1, plain yolo26m), and the distillation presets of weather/distillTrainer.py:
 #   lambda0 (sanity check), feat (W3), cls and box (W4), full (W5), full-fg and full-both-heads (W6).
 #
@@ -15,15 +17,17 @@ from pathlib import Path
 from common.benchmark import countParametersAndGflops
 from common.plotResults import extractRowMetrics, plotGroupedMetrics, trySavePlot
 from common.results import findResultRow
-from common.training import copyFinalWeights, defaultBatchSize, evaluateAndLog, protocolImageSize, savePlotOfRun, trainDetector
+from common.training import copyFinalWeights, defaultBatchSize, evaluateAndLog, findResumableCheckpoint, protocolImageSize, savePlotOfRun, trainDetector
 from weather.distillTrainer import distillPresets, trainDistilledStudent
 from weather.evalByWeather import logByWeather
 from weather.prepareDawn import buildFoldYamls, foldCount, getDawnSettings
 
 # Name of this task in the results log and in weight file names
 taskName = "weather"
-# Model scale letters of the student and the teacher
+# Model scale letters of the student and of the default teacher
 studentScale, teacherScale = "n", "m"
+# Teacher scales that --teacher-scale accepts
+teacherScaleChoices = ("s", "m", "l", "x")
 # Seed of the teacher that every student of a fold learns from
 teacherSeed = 0
 
@@ -33,9 +37,19 @@ def makeFoldRunName(variant, foldIndex, seed):
     return f"{variant}-fold{foldIndex}-seed{seed}"
 
 
-# Path of the trained teacher of a fold (its final checkpoint)
-def getTeacherWeights(project, foldIndex):
-    return Path(project) / taskName / makeFoldRunName("teacher", foldIndex, teacherSeed) / "weights" / "last.pt"
+# Variant name of a teacher; a scale other than the default gets its own name, so it never replaces the default teacher
+def makeTeacherName(scale):
+    return "teacher" if scale == teacherScale else f"teacher-{scale}"
+
+
+# Path of the trained teacher of a fold (its final checkpoint); a missing or half-trained teacher is an error
+def getTeacherWeights(project, foldIndex, scale=teacherScale):
+    runFolder = Path(project) / taskName / makeFoldRunName(makeTeacherName(scale), foldIndex, teacherSeed)
+    teacherWeights = runFolder / "weights" / "last.pt"
+    if not teacherWeights.exists(): raise FileNotFoundError(f"Train the teacher of fold {foldIndex} first (--mode teacher --teacher-scale {scale}); expected {teacherWeights}")
+    # Drive can keep an old copy of last.pt when a Colab session ends before it has synced
+    if findResumableCheckpoint(runFolder): raise RuntimeError(f"The teacher is not finished: {teacherWeights} is a mid-training checkpoint")
+    return teacherWeights
 
 
 # True when a distilled student has exactly as many parameters as the plain student, which proves nothing of the teacher was kept
@@ -50,19 +64,20 @@ def checkStudentSize(distilledWeights, plainStudentWeights):
 # overrides changes single distillation settings (lambdaFeature, lambdaClass, lambdaBox, temperature, ...) for sweeps;
 # label then names the variant in the results row so sweep points stay apart
 def runFold(mode, foldIndex, seed, epochs, datasetRoot, project, imageSize=protocolImageSize, batch=defaultBatchSize, device=None,
-            workers=None, overrides=None, label=None):
+            workers=None, overrides=None, label=None, teacherScaleLetter=teacherScale):
     _, classNames = getDawnSettings()
     dataYaml = buildFoldYamls(datasetRoot, classNames)[foldIndex]
     projectFolder = Path(project) / taskName
     if mode in ("student", "teacher"):
-        scale = studentScale if mode == "student" else teacherScale
-        variant, modelName = label or mode, f"yolo26{scale}"
+        scale = studentScale if mode == "student" else teacherScaleLetter
+        defaultVariant = mode if mode == "student" else makeTeacherName(scale)
+        variant, modelName = label or defaultVariant, f"yolo26{scale}"
         runName = makeFoldRunName(variant, foldIndex, seed)
         bestWeights = trainDetector(f"yolo26{scale}.pt", dataYaml, seed, epochs, projectFolder, runName, imageSize, batch, device, workers)
     elif mode in distillPresets:
-        teacherWeights = getTeacherWeights(project, foldIndex)
-        if not teacherWeights.exists(): raise FileNotFoundError(f"Train the teacher of fold {foldIndex} first (--mode teacher); expected {teacherWeights}")
-        variant, modelName = label or f"distill-{mode}", f"yolo26{studentScale}"
+        teacherWeights = getTeacherWeights(project, foldIndex, teacherScaleLetter)
+        defaultVariant = f"distill-{mode}" if teacherScaleLetter == teacherScale else f"distill-{mode}-{makeTeacherName(teacherScaleLetter)}"
+        variant, modelName = label or defaultVariant, f"yolo26{studentScale}"
         runName = makeFoldRunName(variant, foldIndex, seed)
         bestWeights = trainDistilledStudent(f"yolo26{studentScale}.pt", teacherWeights, dataYaml, seed, epochs, projectFolder, runName, mode, overrides,
                                             imageSize, batch, device, workers)
@@ -103,11 +118,13 @@ def main():
     parser.add_argument("--lambda-box", type=float, default=None)
     parser.add_argument("--temperature", type=float, default=None)
     parser.add_argument("--label", default=None, help="variant name for the results row, needed for sweep points")
+    parser.add_argument("--teacher-scale", default=teacherScale, choices=teacherScaleChoices,
+                        help="YOLO26 scale of the teacher to train or to distil from; another scale than m adds teacher-<scale> to the variant name")
     arguments = parser.parse_args()
     overrideValues = {"lambdaFeature": arguments.lambda_feat, "lambdaClass": arguments.lambda_cls, "lambdaBox": arguments.lambda_box, "temperature": arguments.temperature}
     overrides = {key: value for key, value in overrideValues.items() if value is not None}
     runFold(arguments.mode, arguments.fold, arguments.seed, arguments.epochs, arguments.dataset, arguments.project, arguments.imgsz,
-            arguments.batch, arguments.device, arguments.workers, overrides or None, arguments.label)
+            arguments.batch, arguments.device, arguments.workers, overrides or None, arguments.label, arguments.teacher_scale)
 
 
 if __name__ == "__main__":

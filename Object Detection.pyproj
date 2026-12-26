@@ -72,6 +72,7 @@
     <Compile Include="tests\test_results.py" />
     <Compile Include="tests\test_smallobject.py" />
     <Compile Include="tests\test_ultralytics_integration.py" />
+    <Compile Include="tests\test_trainAllPlans.py" />
     <Compile Include="tests\test_underwater.py" />
     <Compile Include="tests\test_weather_data.py" />
     <Compile Include="scripts\__init__.py" />
