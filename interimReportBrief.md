@@ -1,7 +1,7 @@
 # Interim Report 資料包：由開始到而家做過嘅嘢、程式點用、點運作
 
-整理日期：2026-12-21；**最後更新：2026-12-24 傍晚**（加入 Plan B 三 seed 蒸餾結果、Plan A `ca-a`、Plan C 同 D 嘅 Phase 3 結果，見 5.6–5.10）。資料來源：repo 嘅 git 紀錄（`main`、`phase2/quick-wins`、`claude/practical-wozniak-8j1qo6`）、PR #1–#6、`plans/`、`results/*.csv`、`localSetup.md`、`cmd.md`。
-**準確度數字由 `results/*.csv` 抄出嚟，冇改過**（例外：5.7 嘅 crab AP 抄自 `runs/logs/`；5.5 嘅 FPS 係 `common/benchmark.py` 嘅量度，未有存入 CSV；5.6 第二輪蒸餾抄自 Colab notebook 嘅輸出，結果行仲喺 Google Drive，未併入 repo 嘅 CSV）。除咗 Plan C 嘅 input size 同 Plan B 第二輪蒸餾有 3 個 seed，其餘全部係 **seed 0 一個 seed 嘅探索數字**，唔可以當結論（見第 6 節 claim rule）。
+整理日期：2026-12-21；**最後更新：2026-12-27 凌晨**（加入 Plan B fold 1–4 確認結果、Plan A `ca-a` 三個 seed、Plan C 六個模組、Plan D E4 同 E5 三個 seed，見 5.6–5.10）。資料來源：repo 嘅 git 紀錄（`main`、`phase2/quick-wins`、`claude/practical-wozniak-8j1qo6`）、PR #1–#6、`plans/`、`results/*.csv`、`localSetup.md`、`cmd.md`。
+**準確度數字由 `results/*.csv` 抄出嚟，冇改過**（例外：5.7 嘅 crab AP 抄自 `runs/logs/`；5.5 嘅 FPS 係 `common/benchmark.py` 嘅量度，未有存入 CSV；5.6 第二、三輪蒸餾抄自 Colab notebook 嘅輸出，5.6 嘅逐類同逐 epoch 分析來自 Google Drive 下載嘅圖同 checkpoint；5.8 嘅 Colab 數字已同 Google Drive 嘅 `camoedge.csv` 核對。Colab 結果行全部未併入 repo 嘅 CSV）。有 3 個 seed 嘅比較：Plan C input size（5.3）、Plan B 類別蒸餾（5.6，五個 fold）、Plan A `ca-a`（5.7）；Plan D E5 本機有 2 個 seed，第 3 個訓練中（5.8）。其餘全部係 **seed 0 一個 seed 嘅探索數字**，唔可以當結論（見第 6 節 claim rule）。
 
 交 interim report：**2027-01-16（六）**；interim demo：**2027-02-05 前**（同 supervisor 同 second examiner 約）。
 
@@ -48,6 +48,12 @@ A、B、C 係 **detection**（Ultralytics YOLO26，pin 死 `8.4.175`）；D 係 
 | 2026-12-23 | **Phase 3 開始**：`eca-a`、`simam-a` 完成，`ca-a` 跑到 19/50 epoch 暫停（5.7） | `results/underwater.csv` |
 | 2026-12-24 | Phase 3 繼續：`ca-a`、D `E3`、C `dysample`、`wfusion`、`cbam`、`eca` 完成（5.7–5.9） | `results/*.csv` |
 | 2026-12-24 | **Plan B 第二輪蒸餾（Colab，fold 0，3 seed）：只蒸餾類別過到預定標準，+3.0 點 mAP50-95**（5.6）；整好 fold 1–4 嘅 notebook | Google Drive |
+| 2026-12-25 | Phase 3 跑完：C `simam`、`ca`（5.9）；Plan A baseline 同 `ca-a` 補齊 seed 1、2，**`ca-a` 唔過標準**（5.7） | `results/smallobject.csv`、`results/underwater.csv` |
+| 2026-12-25 | 更正：E3 設計上測試唔到邊緣引導，真正測試係 E4、E5 | `3f0ee3c6` |
+| 2026-12-26 | Plan D 喺 Colab 跑 E2、E4、E5（seed 0），本機開始 E2 對 E5 三個 seed（5.8） | Google Drive、`results/camoedge.csv` |
+| 2026-12-26/27 | **Plan B fold 1–4 確認（4 個 teacher + 24 個 student）：類別蒸餾喺新 fold 冇明顯分別**，fold 0 嘅 +3.0 點重現唔到（5.6） | Google Drive |
+| 2026-12-27 | 分析 Google Drive 下載：喺兩對 run 搵到稀有類別係 Plan B 波動嘅主要來源（5.6、5.11） | Google Drive |
+| 2026-12-27 | 取回 Plan B 完整結果同圖；**Plan D `E5` 三個 seed 完成：COD10K 邊界 +2.0 點過到標準，S-measure 冇明顯分別**（5.8） | `results/weather.csv`、`results/camoedge.csv` |
 
 ### Pull request 一覽
 
@@ -190,7 +196,7 @@ Plan D E1 → E2 詳細（COD10K / CAMO）：
 
 ### 5.3 Plan C input size，三個 seed（2026-12-20，commit `28ad8322`）
 
-唯一一個已經有 3 seed 嘅比較（seed 0、1、2，50 epoch，`val`，NMS-free head）：
+第一個補齊 3 seed 嘅比較（seed 0、1、2，50 epoch，`val`，NMS-free head）：
 
 | 指標 | 640 px | 960 px | 提升 |
 |---|---|---|---|
@@ -280,15 +286,100 @@ Plan D E1 → E2 詳細（COD10K / CAMO）：
 
 解讀：
 
-- **類別蒸餾有效（fold 0）：** 三個 seed 都贏對照組（+3.5、+3.7、+1.9 點），係 Plan B 第一個正面結果。
+- **類別蒸餾喺 fold 0 過到標準：** 三個 seed 都贏對照組（+3.5、+3.7、+1.9 點）。**但之後 fold 1–4 重現唔到，唔可以單獨引用呢個數（見第三輪）。**
 - **特徵蒸餾冇幫助：** λ 由 6 減到 0.5 之後唔再明顯拖低成績，但都冇提升，停止再調。
 - **按天氣唔好逐種落結論：** 類別蒸餾嘅平均喺四種天氣都高啲，但每種得 40–67 張圖，差距都細過其中一組嘅 std。
-- **未可以講到盡：** fold 0 同時用嚟揀設定，數字可能偏樂觀；要用 fold 1–4 確認。
+- **當時嘅顧慮：** fold 0 同時用嚟揀設定，數字可能偏樂觀，所以要用 fold 1–4 確認。
 - **本機普通 student（seed 0）有 0.405，高過 Colab 類別蒸餾嘅 0.393。** 兩邊嘅 GPU 同 PyTorch 版本唔同（本機 2.11.0、Colab 2.14.1），原因未證實；報告要寫明，而且只可以 Colab 對 Colab 比較。
 
-**下一輪（notebook 已整好，未跑）：** fold 1–4，每個 fold 一個 YOLO26l teacher，再加對照組同類別蒸餾各 3 個 seed（4 個 teacher + 24 個 student，L4 估計約 5 小時）。**預定標準：** 四個 fold 嘅平均升幅 > 1 點 mAP50-95，兼且 > fold 之間升幅嘅 std；唔過就寫「冇明顯分別」。
+**第三輪（2026-12-26/27）：用 fold 1–4 確認類別蒸餾。** 每個 fold 一個 YOLO26l teacher（seed 0），再加對照組同類別蒸餾各 3 個 seed，即係 4 個 teacher + 24 個 student；全部 50 epoch、`last.pt`、Colab L4。**跑之前定好嘅標準：** 四個新 fold 嘅平均升幅 > 1 點 mAP50-95，兼且 > fold 之間升幅嘅 std。
 
-### 5.7 Phase 3 初步結果：Plan A attention（2026-12-23/24，本機，seed 0，50 epoch）
+mAP50-95（三個 seed 平均）：
+
+| Fold | 對照組 `student-colab` | `distill-cls-teacher-l` | 升幅（點） |
+|---|---|---|---|
+| 0（用嚟揀設定，唔計入判斷） | 0.363 | 0.393 | +3.0 |
+| 1 | 0.354 | 0.361 | +0.7 |
+| 2 | 0.363 | 0.365 | +0.2 |
+| 3 | 0.298 | 0.290 | −0.9 |
+| 4 | 0.410 | 0.403 | −0.7 |
+| **Fold 1–4 平均** | **0.356** | **0.355** | **−0.2（std 0.7）** |
+
+**結論：唔過標準，寫「冇明顯分別」。**
+
+- **Fold 0 嘅 +3.0 點重現唔到。** 四個新 fold 兩個微升、兩個微跌。五個 fold 一齊計都只係 +0.5 點，而且 fold 0 有份揀設定，唔應該用呢個數做主結論。
+- **最合理嘅解讀（推論）：** 喺同一個 fold 揀設定又報成績，令 fold 0 嘅數字偏樂觀。單一 fold 只有約 200 張 held-out 圖，三個 seed 唔會反映換一批圖嘅波動。
+- **升跌亦隨 seed 變：** 例如 fold 4 三個 seed 嘅差距係 −3.5、−1.4、+2.7 點。
+- **按天氣一樣冇優勢：** 五個 fold、三個 seed 合計（mAP50-95，對照組 → 類別蒸餾）：霧 0.392 → 0.388、雨 0.433 → 0.437、雪 0.446 → 0.447、沙塵 0.406 → 0.408。
+- **Teacher 唔係瓶頸：** YOLO26l 五個 fold 平均 mAP50-95 0.426 ± 0.022、mAP50 0.690，對照組係 0.358、0.590，即係有約 7 點空間（mAP50-95），但目前嘅類別蒸餾轉移唔到。
+- **呢個係誠實嘅負面結果，可以直接寫入報告：** 設定喺 fold 0 揀、標準預先定好、再用冇掂過嘅 fold 確認。
+
+**點解升跌咁大（2026-12-27，分析 Google Drive 下載嘅圖、`results.csv` 同 checkpoint）：**
+
+1. **稀有類別主導咗波動。** mAP 係六個類別嘅平均，每類佔六分之一，但喺 fold 0、1、4，bicycle 只有 8、3、7 個物件，motorcycle 只有 21、12、15 個，car 就有過千個。兩對可以逐類比較嘅 run（mAP50-95，對照組 → 類別蒸餾）：
+
+| 類別 | Fold 4 seed 0（物件數） | 佔總差距（點） | Fold 0 seed 2（物件數） | 佔總差距（點） |
+|---|---|---|---|---|
+| car | 0.578 → 0.579（1,432） | 0.0 | 0.592 → 0.600（1,114） | +0.1 |
+| truck | 0.426 → 0.417（165） | −0.2 | 0.415 → 0.423（119） | +0.1 |
+| person | 0.480 → 0.489（75） | +0.2 | 0.385 → 0.384（107） | 0.0 |
+| bus | 0.295 → 0.232（43） | −1.1 | 0.362 → 0.395（22） | +0.6 |
+| motorcycle | 0.474 → 0.430（15） | −0.7 | 0.308 → 0.304（21） | −0.1 |
+| **bicycle** | 0.262 → 0.157（**7**） | **−1.8** | 0.185 → 0.253（**8**） | **+1.1** |
+| **總計** | 0.419 → 0.384 | **−3.5** | 0.375 → 0.393 | **+1.9** |
+
+   即係話，兩次都有一半或以上嘅差距來自得 7–8 個物件嘅 bicycle；呢兩對入面，數量多嘅 car、truck、person 變化好細。
+
+   之後用 Colab 備份嘅圖擴大到 fold 1–4 嘅 8 對 run（12 對入面有逐類數字嗰 8 對；類別蒸餾減對照組，mAP50-95，單位係點）：
+
+| 類別 | 每個 fold 物件數 | 平均差距 | std | 平均絕對差距 | 較好嘅配對 |
+|---|---|---|---|---|---|
+| car | 1,265–1,432 | −0.1 | 0.4 | 0.3 | 4 / 8 |
+| truck | 112–165 | **−1.5** | 1.1 | 1.6 | **1 / 8** |
+| person | 75–124 | −0.1 | 1.6 | 1.3 | 4 / 8 |
+| bus | 27–43 | +0.6 | 5.6 | 4.4 | 4 / 8 |
+| motorcycle | 10–23 | +0.5 | 4.0 | 3.0 | 3 / 8 |
+| **bicycle** | **3–7** | +0.9 | **9.5** | **8.0** | 5 / 8 |
+
+   物件越少，波動大致越大；8 對入面有 5 對，bicycle 係郁得最多嘅類別，bus 有 2 對。**Truck 有 7 對變差，平均 −1.5 點**：幅度細，而且係事後先睇到，所以只可以寫成觀察，唔可以當成已證實嘅結論。
+
+2. **Fold 0 嘅升幅有一部分來自「最後一個 epoch」。** 用訓練期間嘅驗證分數計，fold 0 三個 seed：最後一個 epoch 係 0.361 對 0.393（+3.1 點），最好嗰個 epoch 係 0.393 對 0.408（只有 +1.5 點）。對照組有兩個 seed 喺尾段回落較多。呢個只係事後分析，**唔改變用 `last.pt` 嘅規則**。
+3. **用 `best.pt` 報數會明顯偏高。** 有紀錄嘅 8 個對照組 run，best 平均比 last 高 2.7 點（最多 5.2 點）；10 個類別蒸餾 run 平均高 1.6 點。Best epoch 係用 held-out fold 揀，等於用測試資料揀模型，所以報告用 `last.pt` 係啱。
+4. **後段開始 overfit。** 例如 fold 1 teacher：train class loss 由 1.22 跌到 0.38，validation class loss 喺大約第 30 個 epoch 之後就停喺 0.64–0.73 左右。加長訓練未必有用，同 Phase 2 嘅 100 epoch 結果一致。
+
+**報告建議：** 除咗總 mAP，亦報每類 AP 同物件數，並將「DAWN 稀有類別太少」寫入限制。唔好因為結果唔好先至改用另一個主要指標。
+
+訓練時間（Colab L4，50 epoch）：普通 student 約 6.5 分鐘，類別蒸餾約 11 分鐘（約 1.7 倍），YOLO26l teacher 約 18 分鐘。兩種 student 推理時大小一樣（2.39 M 參數），蒸餾只增加訓練成本。
+
+逐個 fold 詳細結果（最終評估；類別蒸餾減對照組，單位係點）：
+
+| Fold | Teacher mAP50 / mAP50-95 | mAP50 差距 | mAP50-95 差距 | seed 0 / 1 / 2（mAP50-95） |
+|---|---|---|---|---|
+| 0（揀設定） | 0.719 / 0.424 | +4.0 | +3.0 | +3.5 / +3.7 / +1.9 |
+| 1 | 0.691 / 0.444 | +0.5 | +0.7 | +1.2 / −0.4 / +1.2 |
+| 2 | 0.742 / 0.414 | −0.6 | +0.2 | −2.4 / +2.2 / +0.8 |
+| 3 | 0.616 / 0.396 | −1.6 | −0.9 | −1.0 / −0.8 / −0.7 |
+| 4 | 0.682 / 0.450 | −3.7 | −0.7 | −3.5 / −1.4 / +2.7 |
+| **Fold 1–4 平均 ± std** | — | **−1.3 ± 1.8** | **−0.2 ± 0.7** | 12 對入面 5 對較好 |
+
+mAP50 得出同一個結論：冇提升。數字來源：完整 `weather.csv`（225 行，2026-12-27 核對，同 notebook 輸出一致）。
+
+按天氣，只計 fold 1–4（mAP50-95，三個 seed 平均；差距單位係點）：
+
+| 天氣 | 每個 fold 圖數 | 對照組 | 類別蒸餾 | Fold 1 / 2 / 3 / 4 差距 | 平均 ± std | 較好嘅配對 |
+|---|---|---|---|---|---|---|
+| 霧 | 59–60 | 0.402 | 0.396 | +1.1 / +0.5 / −3.6 / −0.4 | −0.6 ± 2.1 | 4 / 12 |
+| 雨 | 38–42 | 0.451 | 0.451 | +1.2 / −1.8 / −1.0 / +1.8 | 0.0 ± 1.7 | 5 / 12 |
+| 雪 | 40–41 | 0.419 | 0.416 | −3.2 / −0.5 / −0.9 / +3.3 | −0.3 ± 2.7 | 4 / 12 |
+| 沙塵 | 59–72 | 0.390 | 0.388 | +1.0 / −1.1 / +1.3 / −2.2 | −0.2 ± 1.7 | 5 / 12 |
+
+四種天氣都冇一種過到標準。Fold 0 喺四種天氣都有 +0.7 至 +2.1 點，同樣重現唔到。mAP50 結論一樣（平均 −0.6 至 −1.3 點）。
+
+過程問題：第一次跑到 fold 3 seed 1 蒸餾嗰陣，Ultralytics 喺訓練完成後讀唔到 Drive 上面嘅 `best.pt`（檔案損壞，原因未明）而停咗。重新執行 notebook 後，程式跳過已完成嘅 17 個 run，用 `last.pt` 評估嗰個 run，再跑完餘下 10 個。報告數字一直用 `last.pt`，所以唔受影響。
+
+### 5.7 Phase 3 結果：Plan A attention（2026-12-23/25，本機，50 epoch）
+
+Seed 0，全部模組：
 
 | Run | mAP50 | mAP50-95 | 對 baseline（mAP50-95） | 參數 | crab AP50 |
 |---|---|---|---|---|---|
@@ -296,28 +387,80 @@ Plan D E1 → E2 詳細（COD10K / CAMO）：
 | `cbam-a`（Phase 2） | 0.601 | 0.353 | +0.8 | 2.490 M | 0.000 |
 | `eca-a` | 0.599 | 0.346 | +0.2 | 2.391 M | 0.000 |
 | `simam-a` | 0.605 | 0.344 | 0.0 | 2.391 M | 0.000 |
-| **`ca-a`** | 0.601 | **0.366** | **+2.2** | 2.404 M | 0.000 |
+| `ca-a` | 0.601 | 0.366 | +2.2 | 2.404 M | 0.000 |
 
-- **`ca-a`（Coordinate Attention）係暫時唯一差距大過 1 點嘅模組**（mAP50-95 +2.2，mAP50 只 +0.4），但只有一個 seed，未可以叫「改進」。Baseline 同 `ca-a` 嘅 seed 1、2 已排隊，跑完先用 claim rule 判斷。
-- `cbam-a`、`eca-a`、`simam-a` 全部差距都細過 1 點。
-- Attention 同樣救唔返 crab，同 D14（泛化失敗）一致。
+`ca-a`（Coordinate Attention）係 seed 0 唯一差距大過 1 點嘅模組，所以補跑三個 seed：
 
-### 5.8 Phase 3 初步結果：Plan D 邊緣分支 E3（2026-12-24，本機，seed 0，50 epoch）
+| Run | mAP50 | mAP50-95 | seed 0 / 1 / 2（mAP50-95） |
+|---|---|---|---|
+| `baseline-50ep` | 0.611 ± 0.032 | 0.359 ± 0.017 | 0.344 / 0.378 / 0.355 |
+| `ca-a` | 0.600 ± 0.012 | 0.356 ± 0.011 | 0.366 / 0.355 / 0.345 |
+| 差距（點） | −1.1 | −0.4 | +2.2 / −2.3 / −1.0 |
 
-COD10K / CAMO：
+- **`ca-a` 唔過標準：冇明顯分別。** Seed 0 嘅 +2.2 點喺另外兩個 seed 變成負數。
+- `cbam-a`、`eca-a`、`simam-a` 喺 seed 0 差距都細過 1 點，冇補 seed。
+- **教訓：** baseline 自己三個 seed 已經相差 3.4 點，一個 seed 嘅 1–2 點升幅唔可信。
+- Crab AP50 喺全部 run 都係 0（seed 1、2 最多 0.0001），attention 救唔返，同 D14（泛化失敗）一致。
 
-| 指標 | E2（冇邊緣分支） | E3（加邊緣分支） |
+### 5.8 Phase 3 結果：Plan D 邊緣引導（E2 → E5，50 epoch）
+
+| 實驗 | 係乜 |
+|---|---|
+| E2 | 對照組：structure loss，冇邊緣分支 |
+| E3 | 加邊緣分支，但冇 edge loss，亦冇接落 mask |
+| E4 | E3 + edge loss |
+| E5 | E4 + 用邊緣做 gating（完整 CamoEdge） |
+
+**E3（本機，seed 0）未能測試邊緣引導：** 設計上佢唔可能改善 mask。佢同 E2 嘅差距（S-measure 最多 0.003、E-mean 最多 0.009）只反映兩次訓練之間嘅波動，唔可以寫成「邊緣分支冇幫助」。
+
+**Colab（L4，seed 0，2026-12-26），COD10K / CAMO：**
+
+| 指標 | E2 | E4 | E5 |
+|---|---|---|---|
+| S-measure ↑ | 0.850 / 0.850 | 0.848 / 0.852 | 0.853 / 0.854 |
+| Weighted F ↑ | 0.740 / 0.791 | 0.736 / 0.792 | 0.744 / 0.797 |
+| MAE ↓ | 0.0289 / 0.0550 | 0.0295 / 0.0564 | 0.0281 / 0.0548 |
+| Boundary F ↑ | 0.396 / 0.415 | 0.393 / 0.416 | **0.415 / 0.431** |
+
+**本機（RTX 5060 Ti），E2 同 E5 各三個 seed（平均 ± std），COD10K / CAMO：**
+
+| 指標 | E2 | E5 |
 |---|---|---|
-| S-measure ↑ | 0.851 / 0.852 | 0.850 / 0.849 |
-| E-mean ↑ | 0.908 / 0.907 | 0.909 / 0.898 |
-| Weighted F ↑ | 0.740 / 0.795 | 0.739 / 0.789 |
-| MAE ↓ | 0.0286 / 0.0542 | 0.0289 / 0.0567 |
-| Boundary F ↑ | 0.396 / 0.421 | 0.397 / 0.417 |
+| S-measure ↑ | 0.850 ± 0.001 / 0.852 ± 0.002 | 0.852 ± 0.001 / 0.851 ± 0.004 |
+| E-mean ↑ | 0.908 / 0.905 | 0.909 / 0.905 |
+| Weighted F ↑ | 0.739 / 0.793 | 0.742 / 0.794 |
+| MAE ↓ | 0.0290 / 0.0547 | 0.0286 / 0.0551 |
+| Boundary F ↑ | 0.394 ± 0.002 / 0.419 ± 0.003 | **0.414 ± 0.001** / 0.423 ± 0.003 |
 
-- **E3 未能測試邊緣引導（2026-12-25 更正）：** E3 個邊緣分支冇 edge loss，亦冇接落 mask 輸出，所以設計上唔可能改善 mask。E2 同 E3 嘅差距（S-measure 最多 0.003、E-mean 最多 0.009）只反映兩次訓練之間嘅波動，唔可以寫成「邊緣分支冇幫助」。
-- **真正測試係 E4（加 edge loss）同 E5（再加 gating）**，未跑；已整好 Colab notebook，同 E2 對照組喺同一種 GPU 跑。
+E5 減 E2，同一個 seed 比較（點）：
 
-### 5.9 Phase 3 初步結果：Plan C 新模組（2026-12-24，本機，seed 0，50 epoch，640 px）
+| 指標 | 測試集 | 本機 seed 0 / 1 / 2 | 本機平均 ± std | 過標準？ | Colab seed 0 |
+|---|---|---|---|---|---|
+| **Boundary F** | **COD10K** | +1.8 / +2.3 / +1.9 | **+2.0 ± 0.2** | **過** | +2.0 |
+| Boundary F | CAMO | +0.5 / +0.3 / +0.5 | +0.5 ± 0.1 | 唔過（細過 1 點） | +1.6 |
+| S-measure | COD10K | +0.1 / +0.4 / 0.0 | +0.2 ± 0.2 | 唔過 | +0.3 |
+| S-measure | CAMO | +0.1 / −0.6 / +0.4 | 0.0 ± 0.5 | 唔過 | +0.4 |
+
+- **結論：E5 改善 COD10K 嘅邊界，過到標準**（3 個 seed，平均 +2.0 點，大過 1 點同 std）。Colab 單一 seed 都係 +2.0 點，方向一致。
+- **CAMO 邊界三個 seed 都有升，但得 +0.5 點，未夠 1 點，** 所以唔可以寫成「兩個測試集都改善」。
+- **整體分割（主要指標 S-measure）冇明顯分別：** 差距全部細過 1 點，CAMO 有升有跌。Boundary F 係次要指標，報告要同 S-measure 一齊寫，唔好只報好嗰個。
+- **邊界改善唔係集中喺某一種動物**（COD10K，Boundary F，見下表；Colab 冇 E2 嘅分類紀錄，所以只可以比較 E4 同 E5）：
+
+| 類別 | 圖數 | 本機 E2 → E5（3 個 seed 平均） | 差距（點） | Colab E4 → E5（seed 0） | 差距（點） |
+|---|---|---|---|---|---|
+| 水生（Aquatic） | 474 | 0.415 → 0.434 | +1.9 | 0.415 → 0.438 | +2.3 |
+| 飛行（Flying） | 714 | 0.423 → 0.446 | +2.3 | 0.423 → 0.445 | +2.1 |
+| 陸生（Terrestrial） | 699 | 0.352 → 0.370 | +1.8 | 0.350 → 0.373 | +2.3 |
+| 兩棲（Amphibian） | 124 | 0.382 → 0.400 | +1.8 | 0.384 → 0.401 | +1.6 |
+| 其他（Other） | 15 | 0.370 → 0.391 | +2.0 | 0.345 → 0.400 | +5.5 |
+
+- 「其他」得 15 張圖，唔好單獨引用。
+- **只加 edge loss（E4）冇幫助**（Colab、一個 seed）；升幅喺加咗 gating 之後先出現。
+- Colab 同本機分開比較，唔好將兩邊嘅數字平均。
+
+過程問題：本機 E5 seed 2 喺 2026-12-27 01:23 因為 GPU 記憶體不足停咗，01:31 由 checkpoint（第 5 個 epoch）接返，03:07 完成。
+
+### 5.9 Phase 3 初步結果：Plan C 新模組（2026-12-24/25，本機，seed 0，50 epoch，640 px）
 
 | Run | mAP50 | mAP50-95 | AP_small | GFLOPs |
 |---|---|---|---|---|
@@ -327,33 +470,53 @@ COD10K / CAMO：
 | `wfusion` | 0.294 | 0.161 | 0.084 | 5.39 |
 | `cbam` | 0.294 | 0.162 | 0.084 | 5.39 |
 | `eca` | 0.295 | 0.163 | 0.084 | 5.39 |
-| `simam`、`ca` | 未完 | 未完 | 未完 | — |
+| `simam` | 0.292 | 0.160 | 0.084 | 5.39 |
+| `ca` | 0.293 | 0.160 | 0.083 | 5.40 |
 
-- **四個模組同 baseline 都冇明顯分別**，差距全部喺 baseline 三個 seed 嘅波動附近。
+- **六個模組同 baseline 都冇明顯分別**（一個 seed），差距全部喺 baseline 三個 seed 嘅波動附近。
 - 對比之下，input 轉 960 px 令 AP_small 由 0.084 升到 0.138（5.3），仍然係 Plan C 最有效嘅改動。
 
-### 5.10 Phase 3 而家跑到邊（2026-12-24 17:36）
+### 5.10 Phase 3 而家跑到邊（2026-12-27 03:10）
 
-| 次序 | Run | 狀態 |
+| Run | 喺邊跑 | 狀態 |
 |---|---|---|
-| 1–3 | A `eca-a`、`simam-a`、`ca-a` | 完成 |
-| 4 | D `E3` | 完成 |
-| 5–8 | C `dysample`、`wfusion`、`cbam`、`eca` | 完成 |
-| 9 | C `simam` | 訓練中 |
-| 10 | C `ca` | 排隊 |
-| 11–14 | A `baseline-50ep` 同 `ca-a`，seed 1、2 | 排隊（Phase 3 跑完自動開始） |
+| A `eca-a`、`simam-a`、`ca-a`；`baseline-50ep` 同 `ca-a` 嘅 seed 1、2 | 本機 | 完成 |
+| B 類別蒸餾 fold 1–4（4 個 teacher + 24 個 student） | Colab L4 | 完成 |
+| C `dysample`、`wfusion`、`cbam`、`eca`、`simam`、`ca` | 本機 | 完成（seed 0） |
+| D `E3`（seed 0）、`E2`（seed 0–2）、`E5`（seed 0–2） | 本機 | 完成 |
+| D `E2`、`E4`、`E5`（seed 0） | Colab L4 | 完成 |
 
-如果中途停咗，用以下指令繼續（會跳過已完成嘅 run）：
+而家冇任何訓練仲跑緊。
 
-```powershell
-.venv\Scripts\python.exe runs\phase3Queue.py
-```
+`simam-a` 同 `ca-a`（seed 0）中途停過一次，訓練時間紀錄偏短，唔好引用。
 
-```powershell
-.venv\Scripts\python.exe runs\planASeedsQueue.py
-```
+**到而家為止嘅總結：**
 
-兩個檔案都被 git 忽略，只喺本機有。`simam-a` 同 `ca-a` 中途停過一次，訓練時間紀錄偏短，唔好引用。
+| Plan | 試咗乜 | 結論 |
+|---|---|---|
+| A | 四種 attention、影像增強 | 冇明顯分別（`ca-a` 有 3 個 seed，其餘 1 個） |
+| B | 類別蒸餾 | Fold 0 +3.0 點，但 fold 1–4 冇明顯分別 |
+| B | 特徵蒸餾 | λ = 6 較差（1 個 seed）；λ = 0.5 冇幫助（3 個 seed） |
+| C | 960 px input | **過到標準：AP_small +5.4 點（3 個 seed）** |
+| C | 六個新模組（640 px） | 冇明顯分別（1 個 seed） |
+| D | 邊緣引導 E5 | **COD10K 邊界過到標準：Boundary F +2.0 點（3 個 seed）**；CAMO 邊界 +0.5 點（唔過）；S-measure 冇明顯分別 |
+
+### 5.11 Google Drive `FYP` 資料夾有乜可以用（2026-12-27 下載）
+
+下載咗 433 個檔案（1.8 GB），但**唔齊**：Google Drive 好可能將下載拆成幾個 zip，今次只有第一份。
+
+| 檔案 | 用途 | 狀態 |
+|---|---|---|
+| `yoloProjectResults/planD_colab/results/camoedge.csv` | Plan D Colab E2、E4、E5 原始結果行 | 齊，6 行，同 5.8 一致 |
+| `planD_colab/results/perCategory-E4、E5-seed0.csv` | 按動物類別分開嘅分數 | 有；冇 E2 |
+| `planD_colab/weights/camoedge-E2、E5-seed0.pt` | Demo 或畫 mask 對比圖 | 有；冇 E4 |
+| `results/plots/weather/*.png` | 訓練曲線、逐類 AP、按天氣、confusion matrix | Drive 下載嗰份只有部分；最後 11 個 run 嘅圖已經由 Colab 備份取回，連之前 3 個 run 共 41 張，喺 repo |
+| `weather/<run>/results.csv` 同 `weights/*.pt` | 逐個 epoch 嘅紀錄 | 部分；50 個 `.pt` 入面嘅 Plan B 檔案全部讀得到 |
+| **`results/weather.csv`** | **Plan B 全部結果行（最重要）** | **齊：225 行，最後一行 2026-12-27 01:30（香港時間）；由 Colab 部機直接下載，已放入 repo。Drive 上面嗰份未確認有冇更新** |
+
+- 建議放入報告嘅圖：`weather_student-colab-fold4-seed0_training-results_*.png` 對 `weather_distill-cls-teacher-l-fold4-seed0_training-results_*.png`（一眼睇到 bicycle 點拉低 mAP）；`weather_teacher-l-fold1-seed0_training-results_*.png`（overfit）。
+- **唔好 commit 或者公開：** Plan B 權重、`dawn/Snow.zip`、run 資料夾入面嘅 `train_batch*.jpg` 同 `val_batch*.jpg`（有 DAWN 原圖）。
+- `state*.pt` 同 `last-epoch26-old.pt` 係訓練中途檔，報告用唔著。
 
 ---
 
@@ -484,7 +647,7 @@ python -m pytest -q
 | Ch 3B System design | §3.1–3.3 | 每個 method 一張圖；demo UI screenshot；講明冇 database |
 | Ch 3C Implementation issues | §3.4、§3.5 | 直接用 |
 | Ch 3D Evaluation plan | §6 | 直接用 |
-| Preliminary results | §4、§5（連 5.5 速度、5.6 蒸餾、5.7–5.9 Phase 3） | 標明係 one-seed 探索數字（除 Plan C input size 同 Plan B 第二輪蒸餾）；蒸餾要寫明只係 fold 0 |
+| Preliminary results | §4、§5（連 5.5 速度、5.6 蒸餾、5.7–5.9 Phase 3） | 標明邊啲係 one-seed 探索數字；蒸餾要同時報 fold 0 同 fold 1–4，結論用 fold 1–4 |
 | Appendix A Progress report | §2、§9 | 每項連返 objective，寫 % 完成 |
 | Appendix B Revised plan | §10 | 抄 `plans/06-middle-stage-schedule.md` 第 2 節（week 4 起） |
 | Appendix C1–C4 個人報告 | — | **每個組員自己寫**（唔好代寫，亦唔好作會議紀錄） |
@@ -495,9 +658,9 @@ python -m pytest -q
 - A（Phase 3）：`underwater/underwater_eca-a-seed0_*.png`、`underwater_simam-a-seed0_*.png`、`underwater_ca-a-seed0_*.png`
 - B（蒸餾）：`weather/weather_student-colab-fold0-seed0_by-weather_*.png` 對 `weather_distill-feat-teacher-l-fold0-seed0_by-weather_*.png`、`weather_distill-full-teacher-l-fold0-seed0_by-weather_*.png`
 - B：`weather/weather_teacher-fold0-seed0_by-weather_*.png`、`weather_student-fold0-seed0_by-weather_*.png`
-- B（第二輪蒸餾）：`weather_distill-cls-teacher-l-fold0-seed*_by-weather_*.png`（仲喺 Google Drive，未搬入 repo）
+- B（第二、三輪蒸餾）：`weather_distill-cls-teacher-l-fold*-seed*_by-weather_*.png`（repo 有 7 個 run，其餘喺 Google Drive）
 - C：`smallobject/smallobject_baseline@960-seed0_training-results_*.png` 對 `smallobject_baseline-seed0_training-results_*.png`
-- D：`camoedge/camoedge_E1-seed0_training-results_*.png`、`camoedge_E2-seed0_training-results_*.png`、`camoedge_E3-seed0_training-results_*.png`
+- D：`camoedge/camoedge_E1-seed0_training-results_*.png`、`camoedge_E2-seed0_training-results_*.png`、`camoedge_E3-seed0_training-results_*.png`、`camoedge_E5-seed*_training-results_*.png`
 
 ---
 
@@ -508,9 +671,9 @@ python -m pytest -q
 | 0 | 共用代碼、YOLO26 檢查、測試 | 完成 |
 | 1 | 數據集 + baseline（四個 plan） | 完成（一個 seed，50 epoch） |
 | 2 | Quick wins | 完成（seed 0）；Plan C input size 已有 3 seed |
-| 3 | 新模組（attention、蒸餾 feature、DySample、邊緣分支） | **進行中**：A 三個 attention 模組完成（seed 0）；B 特徵蒸餾完成（冇幫助）；C 六個模組完成四個；D `E3` 完成 |
-| 4 | 自訂訓練目標（turbidity、head 蒸餾、NWD、edge loss） | 代碼已寫；**B 類別蒸餾喺 fold 0 三個 seed 有效（+3.0 點）**，`full` 跑咗一次（負面）；其餘未跑 |
-| 5 | 3 seed 最終 run、ablation | 未開始 |
+| 3 | 新模組（attention、蒸餾 feature、DySample、邊緣分支） | **差唔多完成**：A attention 完成（`ca-a` 3 seed，冇明顯分別）；B 特徵蒸餾完成（冇幫助）；C 六個模組完成（seed 0，冇明顯分別）；D `E3` 完成，`E5` 完成（3 seed，COD10K 邊界 +2.0 點，S-measure 冇明顯分別） |
+| 4 | 自訂訓練目標（turbidity、head 蒸餾、NWD、edge loss） | 代碼已寫；**B 類別蒸餾五個 fold × 3 seed 完成：fold 1–4 冇明顯分別**，`full` 跑咗一次（負面）；D edge loss（`E4`）喺 Colab 跑咗一次；A turbidity、C NWD 未跑 |
+| 5 | 3 seed 最終 run、ablation | 部分比較已有 3 seed（A `ca-a`、B 類別蒸餾、C input size、D `E5`）；最終 run 未開始 |
 | 6 | 壓縮、export、速度 | `quantise.py` INT8 smoke test 成功；`prune.py` 未完成；A、B、C 嘅 baseline FPS 已量（全部 ≥ 30）；**Plan D 未量** |
 | 7 | Demo + 報告 | Demo app 四個 tab 行得到；proposal 初稿完成（PR #5） |
 
@@ -522,20 +685,22 @@ python -m pytest -q
 
 **已知問題：**
 - Plan A crab AP 一直係 0（D14：train 圖 95 % 配對到，val 圖 0 %，模型記住位置）。
-- Plan B 類別蒸餾只喺 fold 0 證實，fold 1–4 未跑；本機同 Colab 嘅普通 student 差 4.5 點（seed 0），原因未明（5.6）。
-- Plan A `ca-a` 嘅提升只有一個 seed（5.7）；其他 attention 模組冇明顯提升。
-- Plan D 邊緣引導未測試：E3 設計上唔會影響 mask，要睇 E4、E5（5.8）。
+- Plan B 類別蒸餾喺 fold 1–4 重現唔到 fold 0 嘅升幅，Plan B 暫時冇一個改進過到標準；本機同 Colab 嘅普通 student 差 4.5 點（seed 0），原因未明（5.6）。
+- Plan A 暫時冇一個 attention 模組過到標準：`ca-a` 三個 seed 平均冇提升（5.7）。
+- Plan D E5 只喺 COD10K 嘅邊界過到標準，主要指標 S-measure 冇明顯分別（5.8）。
+- DAWN 稀有類別太少（每個 fold bicycle 最多得 8 個），單一 run 嘅 mAP 可以因此郁幾點（5.6）。
+- Plan B 最後 11 個 run 嘅權重同逐 epoch 紀錄（`results.csv`）未確認有冇同步去 Google Drive（Drive 同步中斷，2026-12-27）。結果行同圖已經齊，唔影響結論（5.6、5.11）。
 - Plan C 新模組喺 640 px 暫時冇明顯分別（5.9）。
 - Plan C P2 head 暫時差過 baseline；960 px 速度過關，但團隊未決定係咪全部轉 960 px，而 Phase 3 Plan C run 全部用 640 px。
 - 結果行配對唔睇 epoch 數（Phase 5 之前要修）。
 - Repo 嘅四本 plan notebook 未喺 Colab 跑過；冇 `test` split 嘅 detection 數字；Plan D 冇速度數字。
-- 2026-12-23/24 嘅新結果行（`results/*.csv`）、圖同 Plan A、D 權重未 commit；Plan B 第二輪嘅結果行同圖仲喺 Google Drive。
+- Plan B 全部 225 行結果已經喺 `results/weather.csv`；Plan D Colab 嘅 6 行結果仲喺 Google Drive，未合併入 `results/camoedge.csv`。合併嗰陣要分開 Plan D 嘅 Colab 同本機行（variant 同 seed 一樣，只有 GPU 唔同）。
 
 **時間表（`plans/06-middle-stage-schedule.md`）：**
 
 | 日期 | 做乜 |
 |---|---|
-| 而家 → 2027-01-03 | 完成 G2；團隊開會定 D6–D8、D10；決定 Plan C image size；跑 Plan B fold 1–4；跑完 Plan A `ca-a` 三 seed 同 Plan C 剩低嘅 Phase 3 run |
+| 而家 → 2027-01-03 | 完成 G2；團隊開會定 D6–D8、D10；決定 Plan C image size；決定 Plan B 下一步（照負面結果寫，定再試其他蒸餾方法）；合併 Plan D Colab 嘅結果行 |
 | 01-04 → 01-16 | 寫 interim report；晚上跑 Phase 3 |
 | **01-16** | **交 interim report** |
 | 01-17 → 01-31 | Phase 3 新模組；準備 demo（每 tab 一張圖、baseline 對 best-so-far、webcam）；綵排兩次 |
@@ -544,4 +709,4 @@ python -m pytest -q
 | 03 月 | 3 seed 最終 run、速度、用戶評估 |
 | 04-16 / 04-30 週 | Final presentation / final report |
 
-**Demo Q&A 預備（每條一個負責人）：** 點解用 YOLO26 唔用舊版 YOLO；點解偵測唔到 crab（A）；點解換大 teacher、點解類別蒸餾有效而特徵蒸餾冇效（B）；AP_small 點解咁低、P2/NWD 應該改變啲乜（C）；點解用分割唔用 box（D）；有冇 30 FPS；點解要重分 Brackish split。
+**Demo Q&A 預備（每條一個負責人）：** 點解用 YOLO26 唔用舊版 YOLO；點解偵測唔到 crab（A）；點解換大 teacher、點解類別蒸餾喺 fold 0 有效但其他 fold 冇效（B）；AP_small 點解咁低、P2/NWD 應該改變啲乜（C）；點解用分割唔用 box（D）；有冇 30 FPS；點解要重分 Brackish split。

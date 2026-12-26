@@ -24,3 +24,203 @@ weather,yolo26n,distill-lambda0@fog,0,0.563028,0.352861,0.634326,0.513945,,,62.0
 weather,yolo26n,distill-lambda0@rain,0,0.610787,0.361888,0.590247,0.561818,,,40.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:33:55+00:00,fold=0; epochs=50; checkpoint=last
 weather,yolo26n,distill-lambda0@snow,0,0.826293,0.565609,0.833849,0.767634,,,41.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:33:55+00:00,fold=0; epochs=50; checkpoint=last
 weather,yolo26n,distill-lambda0@sand,0,0.734333,0.517389,0.816174,0.609751,,,67.0,NVIDIA GeForce RTX 5060 Ti,ae874bc2,8.4.175,2.11.0+cu128,2026-12-11T06:33:55+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l,0,0.718732,0.423891,0.739417,0.664928,24750366.0,86.477,,NVIDIA L4,a8b63a07,8.4.175,2.14.1+cu130,2026-12-23T12:05:19+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@fog,0,0.667251,0.434204,0.696912,0.628647,,,62.0,NVIDIA L4,a8b63a07,8.4.175,2.14.1+cu130,2026-12-23T12:05:28+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@rain,0,0.727109,0.412929,0.697571,0.665569,,,40.0,NVIDIA L4,a8b63a07,8.4.175,2.14.1+cu130,2026-12-23T12:05:28+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@snow,0,0.889276,0.609302,0.832484,0.833068,,,41.0,NVIDIA L4,a8b63a07,8.4.175,2.14.1+cu130,2026-12-23T12:05:28+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@sand,0,0.732059,0.447817,0.732813,0.640664,,,67.0,NVIDIA L4,a8b63a07,8.4.175,2.14.1+cu130,2026-12-23T12:05:28+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,0,0.579588,0.360031,0.64092,0.527242,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:00:05+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,0,0.543736,0.340179,0.605308,0.486654,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:00:10+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,0,0.634499,0.363588,0.493327,0.564141,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:00:10+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,0,0.781699,0.522001,0.744868,0.6878,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:00:10+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,0,0.636024,0.440409,0.811979,0.513404,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:00:10+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat-teacher-l,0,0.535204,0.326842,0.599735,0.49746,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:11:09+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat-teacher-l@fog,0,0.527877,0.303267,0.849279,0.426589,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:11:14+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat-teacher-l@rain,0,0.671779,0.3625,0.639005,0.583825,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:11:14+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat-teacher-l@snow,0,0.784682,0.551077,0.742197,0.677688,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:11:14+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat-teacher-l@sand,0,0.514923,0.357546,0.491196,0.526622,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:11:14+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-full-teacher-l,0,0.513737,0.308599,0.668695,0.484942,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:23:06+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-full-teacher-l@fog,0,0.539082,0.33229,0.669809,0.498554,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:23:11+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-full-teacher-l@rain,0,0.6557,0.385608,0.647534,0.618397,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:23:12+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-full-teacher-l@snow,0,0.732559,0.511449,0.820937,0.616376,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:23:12+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-full-teacher-l@sand,0,0.545157,0.35466,0.613552,0.592343,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-23T14:23:12+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,0,0.618819,0.394736,0.763958,0.517606,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:11:55+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,0,0.553292,0.352239,0.786819,0.478964,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:12:00+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,0,0.660831,0.37735,0.691212,0.607521,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:12:00+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,0,0.852262,0.571448,0.810347,0.784382,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:12:00+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,0,0.708611,0.50742,0.772921,0.64403,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:12:00+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l,0,0.576466,0.363538,0.665103,0.51949,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:23:03+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last; overrides={'lambdaFeature': 0.5}
+weather,yolo26n,distill-feat05-teacher-l@fog,0,0.582063,0.359175,0.797717,0.513143,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:23:08+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l@rain,0,0.660322,0.397347,0.762549,0.605127,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:23:08+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l@snow,0,0.798116,0.546243,0.719238,0.775105,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:23:08+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l@sand,0,0.655125,0.455985,0.628248,0.581878,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:23:08+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,1,0.552145,0.352822,0.715016,0.498333,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:29:47+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,1,0.575175,0.35879,0.61564,0.585242,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:29:52+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,1,0.555141,0.307493,0.51695,0.569348,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:29:52+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,1,0.848878,0.571601,0.773503,0.782082,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:29:52+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,1,0.624479,0.458509,0.713551,0.632217,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:29:52+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,1,0.601323,0.390224,0.708391,0.527887,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:40:49+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,1,0.574835,0.36579,0.833334,0.517176,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:40:54+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,1,0.616506,0.368874,0.596345,0.520429,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:40:54+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,1,0.81174,0.56019,0.89761,0.631294,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:40:55+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,1,0.69698,0.508391,0.729711,0.632729,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:40:55+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l,1,0.570024,0.365082,0.667338,0.512577,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:51:49+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last; overrides={'lambdaFeature': 0.5}
+weather,yolo26n,distill-feat05-teacher-l@fog,1,0.561566,0.337199,0.762431,0.478911,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:51:54+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l@rain,1,0.57639,0.352296,0.673124,0.492664,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:51:54+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l@snow,1,0.835044,0.572721,0.920488,0.704391,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:51:54+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l@sand,1,0.64578,0.460952,0.707673,0.581359,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:51:54+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,2,0.586638,0.374548,0.793039,0.501314,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:58:34+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,2,0.551587,0.350827,0.686873,0.499704,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:58:39+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,2,0.689987,0.408512,0.662472,0.631519,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:58:39+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,2,0.850533,0.571561,0.877855,0.759367,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:58:39+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,2,0.693544,0.502888,0.830397,0.610317,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T08:58:39+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,2,0.617355,0.393181,0.779564,0.522431,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T09:09:36+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,2,0.567412,0.352396,0.610631,0.582316,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T09:09:41+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,2,0.662133,0.392835,0.668233,0.552203,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T09:09:41+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,2,0.848067,0.584886,0.826157,0.756335,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T09:09:42+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,2,0.632619,0.447624,0.72535,0.543606,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T09:09:42+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l,2,0.563419,0.35011,0.662907,0.555526,2390950.0,5.381,,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T09:20:36+00:00,split=val; head=one2one(nms=False); fold=0; epochs=50; checkpoint=last; overrides={'lambdaFeature': 0.5}
+weather,yolo26n,distill-feat05-teacher-l@fog,2,0.534315,0.319494,0.740775,0.521999,,,62.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T09:20:41+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l@rain,2,0.680371,0.411864,0.610009,0.65549,,,40.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T09:20:41+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l@snow,2,0.807153,0.545267,0.812888,0.720322,,,41.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T09:20:42+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26n,distill-feat05-teacher-l@sand,2,0.573571,0.397087,0.612149,0.553281,,,67.0,NVIDIA L4,519d20f9,8.4.175,2.14.1+cu130,2026-12-24T09:20:42+00:00,fold=0; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l,0,0.690617,0.44413,0.822799,0.582082,24750366.0,86.477,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:27:11+00:00,split=val; head=one2one(nms=False); fold=1; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@fog,0,0.695897,0.431866,0.552084,0.678774,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:27:19+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@rain,0,0.677547,0.483738,0.81949,0.597987,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:27:19+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@snow,0,0.732249,0.504711,0.7745,0.683295,,,40.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:27:19+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@sand,0,0.842917,0.569945,0.876434,0.770814,,,61.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:27:19+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,0,0.566403,0.358122,0.657818,0.504781,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:34:15+00:00,split=val; head=one2one(nms=False); fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,0,0.545826,0.331673,0.689876,0.47677,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:34:20+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,0,0.601863,0.410576,0.64574,0.505933,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:34:20+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,0,0.710417,0.495131,0.740213,0.735483,,,40.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:34:21+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,0,0.796244,0.532073,0.825475,0.680098,,,61.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:34:21+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,0,0.573571,0.370359,0.612302,0.486757,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:45:25+00:00,split=val; head=one2one(nms=False); fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,0,0.632301,0.381285,0.805141,0.485826,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:45:30+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,0,0.599119,0.44455,0.536782,0.596804,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:45:31+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,0,0.661197,0.447269,0.689162,0.634668,,,40.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:45:31+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,0,0.767721,0.513642,0.805114,0.677052,,,61.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T12:45:31+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l,0,0.742447,0.41367,0.78192,0.630665,24750366.0,86.477,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:04:07+00:00,split=val; head=one2one(nms=False); fold=2; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@fog,0,0.842058,0.476645,0.80902,0.772208,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:04:15+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@rain,0,0.819772,0.558949,0.743662,0.802269,,,42.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:04:15+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@snow,0,0.547745,0.312632,0.872735,0.504906,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:04:15+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@sand,0,0.658753,0.412225,0.604314,0.616738,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:04:16+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,0,0.71521,0.378576,0.76054,0.657584,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:11:03+00:00,split=val; head=one2one(nms=False); fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,0,0.765694,0.435482,0.814079,0.737799,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:11:08+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,0,0.711144,0.464231,0.749465,0.632258,,,42.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:11:08+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,0,0.491103,0.280677,0.517086,0.481245,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:11:08+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,0,0.730816,0.410626,0.73265,0.692729,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:11:08+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,0,0.662514,0.354749,0.636815,0.700292,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:22:17+00:00,split=val; head=one2one(nms=False); fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,0,0.676911,0.388641,0.652447,0.667739,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:22:22+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,0,0.700981,0.459356,0.806028,0.632662,,,42.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:22:23+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,0,0.488508,0.283168,0.507702,0.431577,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:22:23+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,0,0.72038,0.395427,0.689429,0.707726,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:22:23+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l,0,0.615749,0.396262,0.554107,0.609185,24750366.0,86.477,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:40:53+00:00,split=val; head=one2one(nms=False); fold=3; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@fog,0,0.59915,0.373389,0.627133,0.621024,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:41:02+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@rain,0,0.754503,0.462475,0.636928,0.782354,,,39.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:41:03+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@snow,0,0.786973,0.563701,0.852698,0.730243,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:41:03+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@sand,0,0.615696,0.392737,0.655949,0.614042,,,64.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:41:03+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,0,0.458154,0.289262,0.558556,0.468772,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:47:56+00:00,split=val; head=one2one(nms=False); fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,0,0.599763,0.378254,0.496149,0.638627,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:48:01+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,0,0.679756,0.364013,0.815656,0.433333,,,39.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:48:01+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,0,0.542799,0.374274,0.801824,0.4411,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:48:01+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,0,0.496227,0.321077,0.693032,0.4132,,,64.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:48:01+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,0,0.452032,0.279228,0.525566,0.387471,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:59:12+00:00,split=val; head=one2one(nms=False); fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,0,0.583902,0.318065,0.739602,0.496873,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:59:17+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,0,0.529423,0.364908,0.742945,0.458399,,,39.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:59:17+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,0,0.55997,0.369882,0.702008,0.482757,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:59:17+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,0,0.505104,0.318665,0.62665,0.488082,,,64.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T13:59:17+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l,0,0.681953,0.449704,0.709966,0.645811,24750366.0,86.477,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:17:30+00:00,split=val; head=one2one(nms=False); fold=4; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@fog,0,0.806624,0.558005,0.805825,0.721198,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:17:39+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@rain,0,0.734328,0.494616,0.859012,0.685331,,,38.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:17:39+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@snow,0,0.824454,0.568882,0.92245,0.664705,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:17:39+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26l,teacher-l@sand,0,0.601153,0.387591,0.666138,0.568063,,,72.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:17:39+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,0,0.698695,0.419209,0.702331,0.687004,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:24:29+00:00,split=val; head=one2one(nms=False); fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,0,0.766375,0.488194,0.818371,0.707474,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:24:34+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,0,0.80972,0.548357,0.583422,0.83124,,,38.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:24:34+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,0,0.777599,0.496643,0.750017,0.700878,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:24:34+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,0,0.631878,0.376231,0.623308,0.633083,,,72.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:24:34+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,0,0.613686,0.384076,0.73283,0.549815,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:35:37+00:00,split=val; head=one2one(nms=False); fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,0,0.718575,0.46955,0.847042,0.624565,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:35:43+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,0,0.782917,0.562226,0.590746,0.827955,,,38.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:35:43+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,0,0.768902,0.458089,0.711578,0.717696,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:35:43+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,0,0.504938,0.321,0.65483,0.453456,,,72.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:35:43+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,1,0.553156,0.352658,0.831659,0.444155,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:42:40+00:00,split=val; head=one2one(nms=False); fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,1,0.593085,0.345726,0.865205,0.431155,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:42:45+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,1,0.561107,0.402585,0.566333,0.616566,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:42:45+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,1,0.653091,0.422523,0.778938,0.636132,,,40.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:42:45+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,1,0.716091,0.495016,0.737065,0.638262,,,61.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:42:45+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,1,0.536444,0.348931,0.592215,0.422375,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:53:57+00:00,split=val; head=one2one(nms=False); fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,1,0.56614,0.33782,0.700886,0.51425,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:54:03+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,1,0.582825,0.407194,0.678229,0.469567,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:54:03+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,1,0.623271,0.400862,0.711087,0.598584,,,40.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:54:03+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,1,0.75364,0.536323,0.856183,0.580682,,,61.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T14:54:03+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,1,0.606348,0.343393,0.559851,0.578158,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:01:00+00:00,split=val; head=one2one(nms=False); fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,1,0.639786,0.377089,0.656221,0.618651,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:01:05+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,1,0.699279,0.476713,0.865554,0.603657,,,42.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:01:05+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,1,0.517839,0.296701,0.819806,0.436001,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:01:05+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,1,0.529871,0.344419,0.85821,0.450527,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:01:06+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,1,0.658013,0.364971,0.700765,0.612933,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:12:19+00:00,split=val; head=one2one(nms=False); fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,1,0.715232,0.414285,0.683342,0.694612,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:12:24+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,1,0.713604,0.462345,0.875488,0.570225,,,42.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:12:25+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,1,0.469659,0.278671,0.528827,0.408657,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:12:25+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,1,0.614675,0.367872,0.804253,0.493414,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:12:25+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,1,0.505512,0.312739,0.700412,0.435621,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:19:28+00:00,split=val; head=one2one(nms=False); fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,1,0.617766,0.384148,0.718285,0.581945,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:19:33+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,1,0.746103,0.430316,0.641135,0.57611,,,39.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:19:33+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,1,0.735736,0.494161,0.626007,0.755607,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:19:34+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,1,0.505783,0.324569,0.738875,0.454955,,,64.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:19:34+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,1,0.481801,0.304365,0.537639,0.468666,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:59:52+00:00,split=val; head=one2one(nms=False); fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,1,0.594083,0.366789,0.724613,0.570327,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:59:58+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,1,0.713174,0.403281,0.648166,0.472482,,,39.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:59:58+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,1,0.72448,0.478942,0.708395,0.711143,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:59:58+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,1,0.503758,0.324166,0.62285,0.498686,,,64.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T15:59:58+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,1,0.673339,0.414426,0.820867,0.535386,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:06:37+00:00,split=val; head=one2one(nms=False); fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,1,0.728051,0.486459,0.764244,0.69386,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:06:42+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,1,0.728392,0.527568,0.469203,0.763726,,,38.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:06:42+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,1,0.77735,0.502557,0.825224,0.632126,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:06:43+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,1,0.577305,0.336966,0.76493,0.442838,,,72.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:06:43+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,1,0.629014,0.400515,0.752225,0.515817,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:17:41+00:00,split=val; head=one2one(nms=False); fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,1,0.745459,0.483046,0.772925,0.692759,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:17:46+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,1,0.80448,0.585012,0.603815,0.813994,,,38.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:17:46+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,1,0.785356,0.559839,0.766018,0.683257,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:17:46+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,1,0.508518,0.31895,0.729948,0.393594,,,72.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:17:46+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,2,0.534378,0.350092,0.529482,0.475883,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:24:38+00:00,split=val; head=one2one(nms=False); fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,2,0.590281,0.351414,0.847115,0.45511,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:24:43+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,2,0.612716,0.399798,0.507522,0.606588,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:24:43+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,2,0.668223,0.447841,0.738131,0.594903,,,40.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:24:43+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,2,0.729016,0.517125,0.770762,0.64232,,,61.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:24:43+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,2,0.559016,0.362188,0.542884,0.486868,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:35:53+00:00,split=val; head=one2one(nms=False); fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,2,0.55934,0.343069,0.77655,0.424418,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:35:58+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,2,0.582763,0.395678,0.580906,0.483359,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:35:58+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,2,0.638158,0.420701,0.796435,0.611392,,,40.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:35:58+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,2,0.755026,0.524667,0.852811,0.609676,,,61.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:35:58+00:00,fold=1; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,2,0.6803,0.367668,0.744993,0.650706,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:42:50+00:00,split=val; head=one2one(nms=False); fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,2,0.72571,0.419942,0.728032,0.691599,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:42:55+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,2,0.726789,0.492426,0.742975,0.65791,,,42.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:42:55+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,2,0.49611,0.28313,0.757763,0.449636,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:42:55+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,2,0.717629,0.386132,0.810532,0.672048,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:42:55+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,2,0.66357,0.375901,0.735144,0.604258,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:54:06+00:00,split=val; head=one2one(nms=False); fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,2,0.726965,0.444647,0.715706,0.682167,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:54:12+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,2,0.712897,0.456535,0.808697,0.664517,,,42.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:54:12+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,2,0.478937,0.284652,0.463948,0.4512,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:54:12+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,2,0.577879,0.34468,0.845949,0.467868,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T16:54:12+00:00,fold=2; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,2,0.484078,0.293173,0.684564,0.401642,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:01:04+00:00,split=val; head=one2one(nms=False); fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,2,0.622677,0.356243,0.812087,0.517118,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:01:10+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,2,0.671057,0.365333,0.737984,0.416225,,,39.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:01:10+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,2,0.705676,0.462649,0.754552,0.582045,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:01:10+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,2,0.45227,0.282626,0.579025,0.425563,,,64.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:01:10+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,2,0.467063,0.286205,0.488071,0.500769,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:12:18+00:00,split=val; head=one2one(nms=False); fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,2,0.607903,0.324713,0.864443,0.501375,,,59.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:12:23+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,2,0.684425,0.361741,0.726966,0.375038,,,39.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:12:23+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,2,0.737074,0.454187,0.691297,0.717804,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:12:23+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,2,0.512519,0.324951,0.595485,0.48862,,,64.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:12:23+00:00,fold=3; epochs=50; checkpoint=last
+weather,yolo26n,student-colab,2,0.652588,0.397235,0.60487,0.664001,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:19:13+00:00,split=val; head=one2one(nms=False); fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@fog,2,0.734272,0.470328,0.711272,0.6832,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:19:19+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@rain,2,0.813532,0.529754,0.863178,0.587501,,,38.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:19:19+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@snow,2,0.774153,0.472594,0.819399,0.639798,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:19:19+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,student-colab@sand,2,0.589168,0.357271,0.566739,0.562378,,,72.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:19:19+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l,2,0.671286,0.42402,0.689776,0.650327,2390950.0,5.381,,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:30:18+00:00,split=val; head=one2one(nms=False); fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@fog,2,0.725873,0.47948,0.820092,0.651311,,,60.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:30:23+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@rain,2,0.810782,0.511165,0.780648,0.77862,,,38.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:30:23+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@snow,2,0.797821,0.553103,0.762786,0.683114,,,41.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:30:23+00:00,fold=4; epochs=50; checkpoint=last
+weather,yolo26n,distill-cls-teacher-l@sand,2,0.587411,0.364824,0.656423,0.542673,,,72.0,NVIDIA L4,3f0ee3c6,8.4.175,2.14.1+cu130,2026-12-26T17:30:23+00:00,fold=4; epochs=50; checkpoint=last
