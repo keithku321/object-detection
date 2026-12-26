@@ -54,6 +54,7 @@ A、B、C 係 **detection**（Ultralytics YOLO26，pin 死 `8.4.175`）；D 係 
 | 2026-12-26/27 | **Plan B fold 1–4 確認（4 個 teacher + 24 個 student）：類別蒸餾喺新 fold 冇明顯分別**，fold 0 嘅 +3.0 點重現唔到（5.6） | Google Drive |
 | 2026-12-27 | 分析 Google Drive 下載：喺兩對 run 搵到稀有類別係 Plan B 波動嘅主要來源（5.6、5.11） | Google Drive |
 | 2026-12-27 | 取回 Plan B 完整結果同圖；**Plan D `E5` 三個 seed 完成：COD10K 邊界 +2.0 點過到標準，S-measure 冇明顯分別**（5.8） | `results/weather.csv`、`results/camoedge.csv` |
+| 2026-12-27 | **決定 Plan B 照負面結果寫**，加入英文初稿（5.6） | 呢份檔 |
 
 ### Pull request 一覽
 
@@ -376,6 +377,34 @@ mAP50 得出同一個結論：冇提升。數字來源：完整 `weather.csv`（
 四種天氣都冇一種過到標準。Fold 0 喺四種天氣都有 +0.7 至 +2.1 點，同樣重現唔到。mAP50 結論一樣（平均 −0.6 至 −1.3 點）。
 
 過程問題：第一次跑到 fold 3 seed 1 蒸餾嗰陣，Ultralytics 喺訓練完成後讀唔到 Drive 上面嘅 `best.pt`（檔案損壞，原因未明）而停咗。重新執行 notebook 後，程式跳過已完成嘅 17 個 run，用 `last.pt` 評估嗰個 run，再跑完餘下 10 個。報告數字一直用 `last.pt`，所以唔受影響。
+
+**決定（2026-12-27）：Plan B 照負面結果寫，暫時唔再試其他蒸餾方法。**
+
+**英文初稿（可以放入 Preliminary results，交之前自己改寫同核對）：**
+
+> **Knowledge distillation for adverse weather (Plan B)**
+>
+> We tested whether a compact YOLO26n student detects objects in fog, rain, snow and sand more accurately when it learns from a larger YOLO26l teacher. All runs used the DAWN dataset with five folds, 640-pixel images, 50 epochs, the final checkpoint and an NVIDIA L4 GPU. The baseline was the same student trained without distillation.
+>
+> Fold 0 was used to choose the method. Feature distillation gave no gain there: its mAP50-95 was 3.3 points below the baseline at a weight of 6 (one seed) and 0.3 points below at a weight of 0.5 (three seeds). Class distillation, which matches the teacher's softened class scores (temperature 2), gained 3.0 points over three seeds. Because fold 0 had also been used for selection, we repeated the comparison on folds 1 to 4 with three seeds per fold. We fixed the success rule before these runs: the mean gain had to exceed both 1 point and the standard deviation of the gain between folds.
+>
+> | Folds 1 to 4 | Baseline | Class distillation | Difference (points, mean ± SD over folds) |
+> |---|---|---|---|
+> | mAP50-95 | 0.356 | 0.355 | −0.2 ± 0.7 |
+> | mAP50 | 0.594 | 0.581 | −1.3 ± 1.8 |
+>
+> The gain was not reproduced. Class distillation was better in only 5 of the 12 paired runs for mAP50-95, and none of the four weather types met the rule. We therefore found no clear benefit from class distillation in this setting.
+>
+> The teacher was more accurate than the baseline on folds 1 to 4 (mAP50-95 of 0.426 against 0.356), so a weak teacher is unlikely to explain the result. A more likely explanation is that the fold 0 result was optimistic because the method was chosen and measured on the same images. Rare classes also make the scores unstable: each fold contains only 3 to 8 bicycles, yet the bicycle class counts for one sixth of the mean. Across eight paired runs, the difference in bicycle mAP50-95 had a standard deviation of 9.5 points, against 0.4 points for cars.
+>
+> These findings have limits. DAWN is small, with 201 to 211 held-out images per fold, and only one teacher was trained per fold. We tested a small number of distillation settings, so the result does not show that distillation cannot work for this task. It does show that a gain on a single fold is not enough evidence, which is why the final comparison uses folds that played no part in choosing the method.
+
+**寫嘅時候要守住：**
+
+- 可以寫「found no clear benefit」；唔好寫「distillation does not work」或者「distillation makes it worse」。
+- 引用 fold 0 嘅 +3.0 點，一定要同一段交代 fold 1–4 重現唔到。
+- Fold 0 偏樂觀同稀有類別影響係解讀，唔係已證實嘅原因，所以用「likely」。
+- 建議圖：fold 4 seed 0 對照組對類別蒸餾嘅 training-results（一眼睇到 bicycle 點影響 mAP）。
 
 ### 5.7 Phase 3 結果：Plan A attention（2026-12-23/25，本機，50 epoch）
 
@@ -700,7 +729,7 @@ python -m pytest -q
 
 | 日期 | 做乜 |
 |---|---|
-| 而家 → 2027-01-03 | 完成 G2；團隊開會定 D6–D8、D10；決定 Plan C image size；決定 Plan B 下一步（照負面結果寫，定再試其他蒸餾方法）；合併 Plan D Colab 嘅結果行 |
+| 而家 → 2027-01-03 | 完成 G2；團隊開會定 D6–D8、D10；決定 Plan C image size；Plan B 照負面結果寫（已決定，初稿喺 5.6 尾）；合併 Plan D Colab 嘅結果行 |
 | 01-04 → 01-16 | 寫 interim report；晚上跑 Phase 3 |
 | **01-16** | **交 interim report** |
 | 01-17 → 01-31 | Phase 3 新模組；準備 demo（每 tab 一張圖、baseline 對 best-so-far、webcam）；綵排兩次 |
